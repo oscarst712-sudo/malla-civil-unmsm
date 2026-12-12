@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malla interactiva Ingeniería Civil UNMSM</title>
+<meta name="claude:search" content="Malla curricular interactiva de Ingeniería Civil de la UNMSM con los planes 2018 y 2023. Marcas tus cursos aprobados, ves qué desbloqueas, simulas tu matrícula, ves tu ruta crítica y pasas tu avance del 2018 al 2023 con una tabla de equivalencias. Cada curso tiene opiniones con estrellas, dificultad y etiquetas, votos de útil, reportes y un banco de recursos. Parecida a las mallas interactivas de labcomp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4f1,#16110f);--card:light-dark(#ffffff,#221b19);--ink:light-dark(#1d1716,#f2ece9);--mut:light-dark(#6b605c,#b3a7a2);
+--line:light-dark(#e3dcd7,#3a302d);--band:light-dark(#6b1d2a,#3d0f18);--band2:light-dark(#83283a,#561724);--acc:#f2b705;
+--gen:light-dark(#be185d,#f472b6);--cb:light-dark(#1e40af,#7aa2ff);--graf:light-dark(#6d28d9,#b69cff);--est:light-dark(#b91c1c,#ff8a80);
+--geo:light-dark(#8a4b14,#e0a46a);--hid:light-dark(#0369a1,#5ec8f5);--vial:light-dark(#3f4654,#aab4c4);--cons:light-dark(#a16207,#f5c84b);
+--inv:light-dark(#15803d,#6fdc94);--ele:light-dark(#6b605c,#b3a7a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{background:var(--band);color:#fff}
+.wrap{max-width:1640px;margin:0 auto;padding:0 18px}
+.top{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between;padding:22px 0 16px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+.sub{margin:6px 0 0;color:#f3d9dd;font-size:15px}
+.plans{display:flex;background:var(--band2);border-radius:12px;padding:4px}
+.plans button{border:0;background:none;color:#fff;padding:10px 18px;border-radius:9px;font-weight:700;min-height:44px}
+.plans button[aria-pressed=true]{background:#fff;color:var(--band)}
+.prog{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;padding:0 0 18px}
+.prog b{font-size:30px;font-weight:800;line-height:1}
+.bar{height:12px;background:var(--band2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
+.prog small{grid-column:2;color:#f3d9dd;font-size:14px}
+.tools{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-top:10px;padding-bottom:10px}
+.search{flex:1 1 200px;max-width:300px;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--card);font-size:16px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:0 14px;min-height:42px;font-size:14px;font-weight:600;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lbl{font-size:13px;color:var(--mut)}
+.ghost{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:42px;padding:0 14px;font-size:14px;font-weight:600}
+.ghost[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0 4px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 11px;font-size:13px;font-weight:600}
+.chip i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.chip[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+.heat{display:none;align-items:center;gap:8px;font-size:13px;color:var(--mut);padding:12px 0 4px}
+.heat span{width:160px;height:10px;border-radius:99px;background:linear-gradient(90deg,#fde68a,#f59e0b,#b91c1c)}
+body.m-dif .legend,body.m-val .legend{display:none}body.m-dif .heat,body.m-val .heat{display:flex}
+body.m-val .heat span{background:linear-gradient(90deg,#fecaca,#fde68a,#16a34a)}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(150px,1fr));gap:10px;overflow-x:auto;padding:12px 0 18px;scroll-snap-type:x proximity}
+.col{display:flex;flex-direction:column;gap:8px;scroll-snap-align:start}
+.colh{text-align:center;padding:6px 4px;border-radius:10px;background:var(--ink);color:var(--bg);font-family:"Archivo Narrow",Archivo,sans-serif}
+.colh b{display:block;font-size:18px;line-height:1.1}.colh small{font-size:12px;opacity:.75}
+.cur{--c:var(--ele);position:relative;display:flex;flex-direction:column;gap:2px;text-align:left;min-height:92px;padding:8px 36px 8px 10px;border-radius:11px;
+ background:color-mix(in srgb,var(--c) 13%,var(--card));border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);transition:transform .12s,opacity .2s,background .2s}
+.cur:hover{transform:translateY(-2px)}
+.cur .cd{font-size:11px;color:var(--mut);font-weight:600;letter-spacing:.01em}
+.cur .nm{font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:700;font-size:15px;line-height:1.15}
+.cur .ft{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:12px;color:var(--mut);font-weight:600}
+.cur .cr{background:var(--c);color:#fff;border-radius:6px;padding:0 6px;font-size:12px}
+.cur .op{display:inline-flex;gap:3px;align-items:center}
+.ck{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:50%;border:2px solid color-mix(in srgb,var(--c) 60%,transparent);background:var(--card);display:grid;place-items:center;padding:0}
+.ck svg{width:16px;height:16px;opacity:0}
+.cur.ok{background:var(--c);border-color:var(--c);color:#fff}
+.cur.ok .cd,.cur.ok .ft{color:#ffffffcc}.cur.ok .cr{background:#ffffff33}
+.cur.ok .ck{background:#fff;border-color:#fff}.cur.ok .ck svg{opacity:1;color:var(--c)}
+.cur.lock{opacity:.5}
+.cur.slot{background:transparent;border-style:dashed;min-height:70px}
+.cur.req{outline:3px solid var(--acc);outline-offset:2px;opacity:1}
+.cur.abre{outline:3px dashed var(--c);outline-offset:2px;opacity:1}
+.cur.dim{opacity:.18}
+.cur.hit{outline:3px solid var(--ink);outline-offset:2px}
+.cur .badge{display:none;font-size:11px;font-weight:700;border-radius:5px;padding:0 5px;background:var(--ink);color:var(--bg)}
+.cur.cart{box-shadow:0 0 0 3px var(--ink)}.cur.cart .bc{display:inline-block}
+body.m-crit .cur[data-id]:not(.crit):not(.ok){opacity:.3}
+body.m-crit .cur.crit{box-shadow:0 0 0 3px var(--est)}body.m-crit .cur.crit .bk2{display:inline-block;background:var(--est);color:#fff}
+body.m-dif .cur:not(.slot),body.m-val .cur:not(.slot){background:var(--h,var(--card));border-color:transparent;color:#1d1716}
+body.m-dif .cur:not(.slot) .cd,body.m-val .cur:not(.slot) .cd,body.m-dif .cur:not(.slot) .ft,body.m-val .cur:not(.slot) .ft{color:#3d3330}
+.hint{font-size:13px;color:var(--mut);margin:0 0 6px}
+.crit-t{display:none;background:color-mix(in srgb,var(--est) 12%,var(--card));border:1px solid color-mix(in srgb,var(--est) 40%,transparent);border-radius:12px;padding:10px 14px;margin:10px 0 0;font-size:15px}
+body.m-crit .crit-t{display:block}
+section.ele,section.st{padding:10px 0 30px}
+h2{font-size:26px;line-height:1.1;margin:18px 0 4px}
+.eg{margin:16px 0 0}.eg h3{font-size:16px;margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.eg h3 i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.el{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--mut);margin-top:14px}
+.srow{display:grid;grid-template-columns:74px minmax(0,1fr) minmax(0,1.3fr);gap:6px 14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.srow b{font-family:"Archivo Narrow",Archivo,sans-serif;font-size:16px}
+.sbar{height:16px;background:var(--line);border-radius:99px;overflow:hidden}.sbar i{display:block;height:100%;background:var(--h)}
+.srow small{color:var(--mut)}
+.tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.box h3{margin:0;font-size:16px}.box ol{margin:8px 0 0;padding-left:22px;font-size:14px}.box li{padding:2px 0}
+.big-n{font-size:40px;font-weight:800;line-height:1;color:var(--band)}
+:root[data-theme=dark] .big-n{color:#f3a3b1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big-n{color:#f3a3b1}}
+footer{border-top:1px solid var(--line);padding:18px 0 40px;font-size:13px;color:var(--mut)}
+/* panel */
+.ov{position:fixed;inset:0;background:#0007;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.on{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--card);z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-10px 0 40px #0003}
+aside.on{transform:none}
+.ph{--c:var(--ele);background:var(--c);color:#fff;padding:18px 20px 16px;position:relative}
+.ph .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff26;color:#fff;font-size:22px}
+.ph .cd{font-size:13px;opacity:.85;font-weight:600}
+.ph h2{margin:4px 50px 8px 0;font-size:26px;color:#fff}
+.ph .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.ph .meta span{background:#ffffff26;border-radius:6px;padding:2px 8px}
+.pb{overflow-y:auto;padding:16px 20px 30px;flex:1}
+.pb h4{margin:18px 0 6px;font-size:13px;color:var(--mut);font-weight:700}
+.pl{display:flex;flex-wrap:wrap;gap:6px}
+.pl button,.pl span{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600;text-align:left}
+.pl .okp{border-color:#16a34a;color:light-dark(#15803d,#6fdc94)}
+.big{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.big button{flex:1 1 150px;min-height:46px;border-radius:10px;font-weight:700;border:0;background:var(--ink);color:var(--bg)}
+.big button.alt{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.slk{margin:12px 0 0;padding:9px 12px;border-radius:10px;font-size:14px;background:var(--bg)}
+.slk.z{background:color-mix(in srgb,var(--est) 14%,var(--card));color:var(--ink)}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.sum div{background:var(--bg);border-radius:10px;padding:10px;text-align:center}
+.sum b{display:block;font-size:24px;line-height:1.1}.sum small{font-size:12px;color:var(--mut)}
+.stars{display:inline-flex;gap:1px;color:#f59e0b;letter-spacing:0}
+form{display:grid;gap:10px;background:var(--bg);border-radius:12px;padding:14px;margin-top:8px}
+form label{font-size:13px;font-weight:600;display:grid;gap:4px}
+.pick{display:flex;gap:4px}
+.pick button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:16px}
+.pick button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pick.st button.on{background:#f59e0b;border-color:#f59e0b;color:#fff}
+.tagp{display:flex;flex-wrap:wrap;gap:6px}
+.tagp button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;min-height:38px}
+.tagp button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+form input,form textarea,form select,dialog input,dialog select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);font-size:16px;min-height:44px}
+form textarea{min-height:96px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+form .send{min-height:46px;border:0;border-radius:10px;background:var(--band);color:#fff;font-weight:700}
+.msg{font-size:13px;color:var(--mut)}
+.rv{border-bottom:1px solid var(--line);padding:12px 0}
+.rv .h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:13px;color:var(--mut)}
+.rv .h b{color:var(--ink)}
+.rv p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.rv .tg2{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.acts2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.mini{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;min-height:34px}
+.mini[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mini.red{color:var(--est)}
+.mine{font-size:12px;border:0;background:none;color:var(--est);text-decoration:underline;padding:4px}
+.bk{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;color:#fff;background:var(--b)}
+.rec{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rec a{color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+.rec small{color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+body.m-sim .toast{bottom:190px}
+/* simulador */
+.simbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:3px solid var(--band);display:none;box-shadow:0 -8px 30px #0002}
+body.m-sim .simbar{display:block}body.m-sim{padding-bottom:200px}
+.simbar .wrap{display:grid;gap:8px;padding-top:10px;padding-bottom:12px;max-height:44vh;overflow:auto}
+.sim-h{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.sim-h b{font-size:20px}
+.sim-h input{width:72px;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--bg);font-size:16px}
+.simlist{display:flex;flex-wrap:wrap;gap:6px}
+.warn{margin:0;padding-left:18px;font-size:14px;color:var(--est)}
+.okm{font-size:14px;color:light-dark(#15803d,#6fdc94);font-weight:600}
+/* diálogo */
+dialog{border:0;border-radius:16px;padding:0;width:min(760px,calc(100% - 20px));max-height:calc(100% - 40px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#0008}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px 14px 20px;background:var(--band);color:#fff}
+.dh h2{margin:0;font-size:22px;color:#fff}
+.dh button{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff26;color:#fff;font-size:22px;flex:none}
+.dbody{padding:16px 20px 22px;overflow:auto}
+.dbody p{margin:0 0 10px}
+.eqr{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 62px;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.eqr.hd{font-weight:700;color:var(--mut);font-size:12px}
+.eqr .ap{font-size:12px;font-weight:700;color:var(--mut)}
+.eqr .yes{color:light-dark(#15803d,#6fdc94);font-weight:700}
+.dact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 16px}
+.dact .go{min-height:46px;border:0;border-radius:10px;background:var(--band);color:#fff;font-weight:700;padding:0 18px}
+.code{display:flex;gap:8px;flex-wrap:wrap}.code input{flex:1 1 220px;font-family:ui-monospace,Consolas,monospace;font-size:15px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(10,minmax(78vw,1fr))}.prog b{font-size:24px}.srow{grid-template-columns:60px minmax(0,1fr)}.srow small{grid-column:1/-1}.eqr{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr)}.eqr .ap{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Malla interactiva · Ingeniería Civil</h1>
+    <p class="sub">UNMSM · FIGMMG · marca tus cursos, simula tu matrícula y lee lo que opinan otros estudiantes</p>
+   </div>
+   <div class="plans" role="group" aria-label="Plan de estudios">
+    <button id="p2023" aria-pressed="true">Plan 2023</button>
+    <button id="p2018" aria-pressed="false">Plan 2018</button>
+   </div>
+  </div>
+  <div class="prog">
+   <b id="pct">0%</b>
+   <div class="bar"><i id="barI"></i></div>
+   <small id="progTxt">0 de 0 créditos aprobados</small>
+  </div>
+ </div>
+</header>
+
+<div class="tools">
+ <div class="wrap">
+  <input class="search" id="q" type="search" placeholder="Buscar curso o código" aria-label="Buscar curso">
+  <span class="lbl">Colorear por</span>
+  <div class="seg" role="group" aria-label="Colorear por">
+   <button data-m="area" aria-pressed="true">Área</button>
+   <button data-m="dif" aria-pressed="false">Dificultad</button>
+   <button data-m="val" aria-pressed="false">Valoración</button>
+  </div>
+  <button class="ghost" id="bSim" aria-pressed="false">Simular matrícula</button>
+  <button class="ghost" id="bCrit" aria-pressed="false">Ruta crítica</button>
+  <button class="ghost" id="bEq">Equivalencias 2018 → 2023</button>
+  <button class="ghost" id="bShare">Compartir avance</button>
+  <button class="ghost" id="reset">Reiniciar avance</button>
+ </div>
+</div>
+
+<main class="wrap">
+ <div class="legend" id="legend"></div>
+ <div class="heat"><span></span><em id="heatTxt">fácil → difícil · gris: sin opiniones</em></div>
+ <p class="crit-t" id="critTxt"></p>
+ <p class="hint" id="hint">Toca un curso para ver detalles, opiniones y recursos · el círculo lo marca como aprobado · pasa el cursor para ver <b style="color:var(--acc)">qué pide</b> y qué abre.</p>
+ <div class="grid" id="grid"></div>
+
+ <section class="st" id="estad">
+  <h2>Estadísticas por ciclo</h2>
+  <p class="hint">Dificultad promedio según las opiniones, ponderada por créditos. Sirve para ver qué ciclos pesan más.</p>
+  <div id="stats"></div>
+ </section>
+
+ <section class="ele" id="electivos">
+  <h2>Electivos</h2>
+  <p class="hint" id="eleTxt"></p>
+  <div id="eleList"></div>
+  <div class="note" id="srcNote"></div>
+ </section>
+</main>
+<footer><div class="wrap" id="foot">Proyecto estudiantil no oficial. Verifica siempre con la Escuela antes de matricularte. Opina sobre los cursos, no sobre personas: los comentarios con nombres de profesores no se publican.</div></footer>
+
+<div class="simbar" id="simbar" aria-label="Simulador de matrícula"><div class="wrap" id="simIn"></div></div>
+<div class="ov" id="ov"></div>
+<aside id="panel" aria-hidden="true" aria-label="Detalle del curso"></aside>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dh"><h2 id="dlgT"></h2><button id="dlgX" aria-label="Cerrar">×</button></div><div class="dbody" id="dlgB"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// ===== Configuración para la versión pública (GitHub Pages + Supabase) =====
+// Rellena estas dos líneas con los datos de tu proyecto Supabase (Settings → API).
+// Si quedan vacías, la página usa la base de datos de Claude (si está publicada como artifact)
+// o, como último recurso, guarda todo solo en este navegador.
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
+</script>
+<script>
+{
+// ====== DATOS ======
+// curso: [código, nombre, ciclo, HT, HP, créditos, área, prerrequisitos, nota?]
+// electivo: [código, nombre, créditos, prerrequisitos, nota?]
+// prerrequisito: código | "cr:N" (créditos aprobados) | "tx:texto" (no está en el plan)
+const AREAS={gen:"Estudios generales",cb:"Ciencias básicas",graf:"Dibujo, topografía y BIM",est:"Estructuras",geo:"Geología y geotecnia",hid:"Hidráulica y saneamiento",vial:"Vías y transportes",cons:"Construcción y gestión",inv:"Investigación y prácticas",ele:"Electivos"};
+const PLANES={
+"2023":{total:246,fuente:"Plan de Estudios 2023, Escuela Profesional de Ingeniería Civil, UNMSM (R.R. N.° 012469-2023-R/UNMSM).",
+cursos:[
+["INO101","Redacción y Técnicas de Comunicación Efectiva",1,2,2,3,"gen",[]],
+["INO102","Métodos de Estudio Universitario",1,1,2,2,"gen",[]],
+["INO103","Desarrollo Personal y Liderazgo",1,1,2,2,"gen",[]],
+["INO104","Cálculo I",1,2,4,4,"cb",[]],
+["22167AO001","Introducción a la Ingeniería Civil",1,2,2,3,"gen",[]],
+["INO106","Álgebra y Geometría Analítica",1,2,4,4,"cb",[]],
+["22167AO002","Dibujo Técnico",1,1,4,3,"graf",[]],
+["INO202","Investigación Formativa",2,2,2,3,"gen",[]],
+["INO203","Realidad Nacional y Mundial",2,2,0,2,"gen",[]],
+["INO204","Cálculo II",2,2,4,4,"cb",["INO104"]],
+["INO205","Física I",2,3,2,4,"cb",[]],
+["INO206","Química General",2,3,2,4,"cb",[]],
+["22167BO001","Geometría Descriptiva I",2,2,2,3,"graf",[]],
+["22167BO002","Topografía Aplicada a la Ingeniería Civil I",2,1,4,3,"graf",["INO106","22167AO002"]],
+["22167CO008","Cálculo III",3,3,2,4,"cb",["INO204"]],
+["22167CO009","Geología",3,2,2,3,"geo",["INO206"]],
+["22167CO010","Topografía Aplicada a la Ingeniería Civil II",3,3,4,5,"graf",["22167BO002"]],
+["22167CO011","Física II",3,3,2,4,"cb",["INO205"]],
+["22167CO012","Estática",3,3,2,4,"cb",["INO205"]],
+["22167CO013","Estadística y Probabilidad",3,2,2,3,"cb",["INO204"]],
+["22167CO014","Geometría Descriptiva II",3,2,2,3,"graf",["22167BO001"]],
+["22167DO015","Cálculo IV",4,3,2,4,"cb",["22167CO008"]],
+["22167DO016","Algoritmo y Programación",4,2,2,3,"cb",["22167CO008","22167CO013"]],
+["22167DO017","Dibujo Asistido por Computadora",4,1,4,3,"graf",["22167CO014"]],
+["22167DO018","Dinámica",4,3,2,4,"cb",["22167CO011","22167CO012"]],
+["22167DO019","Mecánica de Suelos",4,3,2,4,"geo",["22167CO009"]],
+["22167DO020","Tecnología de los Materiales",4,2,2,3,"cons",["22167CO009"]],
+["22167DO021","Ecología y Evaluación Ambiental",4,2,2,3,"cons",["22167CO009"]],
+["22167EO022","Tecnología del Concreto",5,2,2,3,"cons",["22167DO020"]],
+["22167EO023","Ecuaciones de la Física-Matemática",5,2,2,3,"cb",["22167DO015"]],
+["22167EO024","Mecánica de Fluidos",5,3,2,4,"hid",["22167DO018"]],
+["22167EO025","Resistencia de Materiales",5,4,2,5,"est",["22167DO018"]],
+["22167EO026","Herramientas para BIM",5,1,4,3,"graf",["22167DO017"]],
+["22167EO027","Construcción I",5,3,2,4,"cons",["22167DO020","22167DO019"]],
+["22167EO028","Modelamiento Gráfico-Numérico en Ingeniería Civil (SIG)",5,1,4,3,"graf",["22167DO017"]],
+["22167FO029","Hidráulica Aplicada",6,3,2,4,"hid",["22167EO024"]],
+["22167FO030","Análisis Estructural I",6,3,2,4,"est",["22167EO025"]],
+["22167FO031","Geología Aplicada a la Ingeniería Civil",6,2,4,4,"geo",["22167DO019"]],
+["22167FO032","Desarrollo Sustentable y Responsabilidad Social Universitaria",6,3,2,4,"cons",["22167EO027"]],
+["22167FO033","Modelamiento Informático en la Construcción (BIM)",6,2,2,3,"graf",["22167EO026"]],
+["22167FO034","Construcción II",6,2,2,3,"cons",["22167EO027"]],
+["22167FO035","Gestión de Riesgos de Desastres y Cambio Climático",6,2,2,3,"cons",["22167DO019"]],
+["22167GO036","Hidrología Aplicada",7,2,2,3,"hid",["22167FO029"]],
+["22167GO037","Geotecnia de Suelos y Rocas",7,2,4,4,"geo",["22167FO031"]],
+["22167GO038","Ingeniería Vial y Transportes I",7,3,2,4,"vial",["22167DO019"]],
+["22167GO039","Análisis Estructural II",7,3,2,4,"est",["22167FO030"]],
+["22167GO040","Instalaciones en Edificaciones",7,2,2,3,"hid",["22167FO029","22167FO034"]],
+["22167GO041","Concreto Armado I",7,3,2,4,"est",["22167FO030","22167EO022"]],
+["22167HO043","Análisis Estructural de Obras Especiales",8,3,2,4,"est",["22167GO039"]],
+["22167HO044","Ingeniería Vial y Transportes II",8,3,2,4,"vial",["22167GO038"]],
+["22167HO045","Obras Hidráulicas I",8,3,2,4,"hid",["22167GO036"]],
+["22167HO046","Metodología de la Investigación Científica",8,2,2,3,"inv",["22167CO013"]],
+["22167HO047","Concreto Armado II",8,3,2,4,"est",["22167GO041","22167GO039"]],
+["22167HO048","Mecánica de Suelos Aplicada a Edificaciones",8,2,2,3,"geo",["22167FO031"]],
+["22167IO050","Diseño de Pavimentos y Conservación Vial",9,2,2,3,"vial",["22167DO019","22167HO044"]],
+["22167IO051","Ingeniería Sismo Resistente",9,3,2,4,"est",["22167HO047","22167GO039"]],
+["22167IO052","Obras Hidráulicas II",9,3,2,4,"hid",["22167HO045"]],
+["22167IO053","Geotecnia de Obras Especiales",9,3,2,4,"geo",["22167GO037","22167HO044"]],
+["22167IO054","Supervisión y Liquidación de Obras",9,3,2,4,"cons",["22167FO034"]],
+["22167IO055","Prácticas Preprofesionales",9,0,0,3,"inv",["cr:172"]],
+["22167JO057","Gestión Empresarial Aplicada a la Ingeniería Civil",10,2,2,3,"cons",["22167FO034"]],
+["22167JO058","Seminario de Tesis",10,2,2,3,"inv",["22167HO046"]],
+["22167JO059","Saneamiento Básico",10,3,2,4,"hid",["22167GO036"]],
+["22167JO060","Puentes y Obras de Arte",10,3,2,4,"est",["22167GO039"]],
+["22167JO061","Albañilería Estructural",10,2,2,3,"est",["22167GO039","22167FO034"]],
+["22167JO062","Hidráulica Fluvial y Sedimentos",10,2,2,3,"hid",["22167GO036"]]],
+slots:[[1,"Electivo de estudios generales",2,"eegg",""],[2,"Electivo de estudios generales",2,"eegg",""],[7,"Electivo 1 (22167GE042)",3,"esp","cr:122"],[8,"Electivo 2 (22167HE049)",3,"esp","cr:147"],[9,"Electivo 3 (22167IE056)",3,"esp","cr:172"],[10,"Electivo 4 (22167JE063)",3,"esp","cr:222"]],
+electivos:[
+{g:"Estudios generales (ciclos I y II, 2 créditos)",a:"gen",t:"eegg",l:[["INE001","Proceso Cultural Andino",2,[]],["INE002","Programación y Computación",2,[]],["INE004","Inglés para Escritura Académica",2,[]],["INE005","Matlab",2,[]],["INE006","Cálculos Básicos en Química",2,[]],["INE007","Seguridad e Higiene en Laboratorio",2,[]],["INE008","Fundamentos de Riesgos de Desastres y Cambio Climático",2,[]],["INE009","Geografía Económica del Perú",2,[]],["INE010","Ciudadanía y Derechos Fundamentales",2,[]],["INE011","Taller de Electricidad y Electrónica",2,[]],["INE012","Economía General",2,[]],["INE013","Emprendimiento e Innovación",2,[]],["INE014","Taller de Música",2,[]],["INE015","Taller de Danza",2,[]],["INE016","Apreciación de Cine",2,[]],["INE017","Quechua",2,[]]]},
+{g:"Estructuras",a:"est",t:"esp",l:[["167048","Diseño en Acero y Madera",3,["22167GO039"]],["167E001","Análisis Estructural con Elementos Finitos",3,["22167GO039"]],["167E002","Concreto Preesforzado",3,["22167HO047"]],["167E003","Dinámica de Estructuras",3,["22167IO051"]],["167E004","Patología y Rehabilitación de Estructuras",3,["22167IO051"]],["167E005","Análisis Matricial de Estructuras",3,["22167GO039"]],["167087","Reforzamiento y Reparación de Estructuras",3,["22167GO039"]],["167088","Técnicas de Modelamiento Sismorresistente",3,["22167IO051"]]]},
+{g:"Geotecnia",a:"geo",t:"esp",l:[["167E008","Mecánica de Rocas Aplicada a Ingeniería Civil",3,["22167GO037"]],["167E009","Modelamiento Numérico Aplicado a la Geotecnia",3,["167E008","22167EO023"]],["167E010","Túneles y Obras Subterráneas",3,["22167FO031"]],["167E011","Dinámica de Suelos",3,["22167IO053"]],["167E012","Modelamiento Físico a Escala Reducida en Geotecnia",3,["22167IO053"]]]},
+{g:"Hidráulica",a:"hid",t:"esp",l:[["167E013","Diseño y Construcción de Presas",3,["22167HO045"]],["167E014","Flujo No Permanente en Canales y Túneles",3,["22167FO029"]],["167E015","Hidrodinámica Computacional en Ingeniería Civil",3,["22167EO023"]],["167E016","Flujos de Huaycos y Obras de Control",3,["22167HO045"]],["167E017","Modelamiento Hidráulico a Escala Reducida",3,["22167HO045"]]]},
+{g:"Vial y transporte",a:"vial",t:"esp",l:[["167096","Geodesia Satelital",3,["22167CO010"]],["167061","Fotogrametría Digital",3,["22167CO010"]],["167065","Diseño Vial Aplicado",3,["22167HO044","22167IO050"]],["167E021","Ingeniería de Tránsito y Diseño Vial Urbano",3,["22167HO044"]],["167E022","Ingeniería Ferroviaria",3,["22167HO044"]],["167E023","Puertos Marítimos y Fluviales",3,["22167HO047","22167HO044"]],["167E024","Aeropuertos",3,["22167HO047","22167HO044"]]]},
+{g:"Construcción",a:"cons",t:"esp",l:[["167097","Normatividad y Legislación en la Construcción",3,["22167EO027"]],["167E026","Construcciones Especiales",3,["22167FO034"]],["167E027","Productividad en Obras",3,["22167EO027"]],["167E028","Planeamiento Urbano",3,["22167FO035"]],["167E029","Seguridad y Salud Ocupacional",3,["22167EO027"]],["167E030","BIM Avanzado",3,["22167FO034","22167FO033"]],["167E031","Peritajes Técnicos y Valuaciones",3,["22167EO027"]],["167E032","Formulación y Evaluación de Proyectos",3,["cr:122"]]]}]},
+
+"2018":{total:245,fuente:"Plan de Estudios 2018, Escuela Académico Profesional de Ingeniería Civil, UNMSM (R.R. N.° 07019-R-17). Egreso: 229 créditos obligatorios + 16 electivos. Dibujo Técnico (INE003) se tomó de la lista de electivos de Estudios Generales del área de Ingeniería de la UNMSM, porque el PDF del plan lo pide como requisito sin listarlo.",
+cursos:[
+["eg101","Redacción y Técnicas de Comunicación Efectiva I",1,2,2,3,"gen",[]],
+["eg102","Métodos de Estudio Universitario",1,1,2,2,"gen",[]],
+["eg103","Desarrollo Personal y Liderazgo",1,1,2,2,"gen",[]],
+["eg104","Cálculo I",1,2,4,4,"cb",[]],
+["eg105","Biología para Ciencias e Ingeniería",1,2,4,4,"gen",[]],
+["eg106","Álgebra y Geometría Analítica",1,2,4,4,"cb",[]],
+["eg107","Medio Ambiente y Desarrollo Sostenible",1,2,2,3,"gen",[]],
+["eg201","Redacción y Técnicas de Comunicación Efectiva II",2,2,2,3,"gen",["eg101"]],
+["eg202","Metodología de la Investigación Formativa",2,2,2,3,"gen",[]],
+["eg203","Realidad Nacional y Mundial",2,2,0,2,"gen",[]],
+["eg204","Cálculo II",2,2,4,4,"cb",["eg104"]],
+["eg205","Física I",2,3,2,4,"cb",[]],
+["eg206","Química General",2,3,2,4,"cb",[]],
+["eg207","Introducción a las Ciencias e Ingeniería",2,1,2,2,"gen",[]],
+["167074","Cálculo III",3,3,2,4,"cb",["eg204"]],
+["167004","Dibujo Asistido por Computadora",3,0,4,2,"graf",["INE003","eg106"]],
+["167006","Topografía Aplicada a la Ingeniería Civil I",3,3,4,5,"graf",["INE003"]],
+["131002","Física II",3,4,2,5,"cb",["eg205"]],
+["167008","Estática",3,3,2,4,"cb",["eg205","eg204"]],
+["162001","Geología General",3,2,2,3,"geo",["eg206"]],
+["171002","Geometría Descriptiva",3,2,2,3,"graf",["INE003"]],
+["167075","Cálculo IV",4,3,2,4,"cb",["167074"]],
+["167005","Algoritmo y Programación",4,2,2,3,"cb",["167004"]],
+["167009","Dinámica",4,3,2,4,"cb",["167008","131002"]],
+["167010","Topografía Aplicada a la Ingeniería Civil II",4,3,4,5,"graf",["167006","171002"]],
+["167076","Ecología y Evaluación Ambiental",4,1,4,3,"cons",["162001"]],
+["167013","Tecnología de Materiales",4,2,2,3,"cons",["162001"]],
+["142001","Estadística",4,3,2,4,"cb",["167074"]],
+["167023","Tecnología del Concreto",5,3,2,4,"cons",["167013"]],
+["167016","Geodesia",5,2,4,4,"graf",["167010"]],
+["167017","Mecánica de Fluidos",5,4,2,5,"hid",["167009"]],
+["167018","Resistencia de Materiales I",5,3,2,4,"est",["167008","167005"]],
+["167020","Mecánica de Suelos I",5,3,2,4,"geo",["167013"]],
+["167024","Construcción I",5,3,2,4,"cons",["167013"]],
+["167021","Ingeniería Hidráulica",6,3,2,4,"hid",["167017"]],
+["167022","Resistencia de Materiales II",6,3,2,4,"est",["167018"]],
+["167025","Mecánica de Suelos II",6,3,4,5,"geo",["167020"]],
+["167031","Construcción II",6,2,2,3,"cons",["167020","167024"]],
+["167026","Metodología de la Investigación Científica",6,2,2,3,"inv",["142001"]],
+["167077","Gestión de Riesgos de Desastres",6,2,2,3,"cons",["167016","167025"],"El plan pide Mecánica de Suelos II, que está en el mismo ciclo; en la malla gráfica la flecha viene de Mecánica de Suelos I."],
+["167078","Competencias Laborales",6,2,2,3,"gen",["eg201"]],
+["167015","Planeamiento Urbano",7,1,4,3,"cons",["167077"]],
+["167019","Geología Aplicada a la Ingeniería Civil",7,3,2,4,"geo",["167016","167025"]],
+["167027","Taller de Planos de Obra",7,1,4,3,"graf",["167031"]],
+["167030","Análisis Estructural I",7,3,2,4,"est",["167022"]],
+["167033","Instalaciones de Interiores",7,2,4,4,"hid",["167021"]],
+["167079","Metrados y Presupuestos",7,1,4,3,"cons",["167031"]],
+["167029","Concreto Armado I",8,3,2,4,"est",["167030"]],
+["167038","Análisis Estructural II",8,3,2,4,"est",["167030"]],
+["167039","Construcción III",8,2,2,3,"cons",["167031"]],
+["167080","Hidrología Aplicada",8,2,2,3,"hid",["167021"]],
+["167041","Ingeniería de Proyectos",8,2,2,3,"cons",["167025"]],
+["167052","Programación de Obras",8,1,4,3,"cons",["167015","167079"]],
+["167032","Diseño Vial",9,2,4,4,"vial",["167019"]],
+["167036","Saneamiento Básico",9,2,4,4,"hid",["167080"]],
+["167037","Concreto Armado II",9,3,2,4,"est",["167029"]],
+["167042","Seguridad y Salud Ocupacional",9,2,2,3,"cons",["167039","167078"]],
+["167053","Supervisión y Liquidación de Obras",9,1,4,3,"cons",["167052"]],
+["167081","Prácticas Preprofesionales I",9,2,2,3,"inv",["167026"]],
+["167043","Formulación y Evaluación de Proyectos",10,3,2,4,"cons",["167041"]],
+["167054","Gestión Empresarial",10,1,2,2,"cons",["167041"]],
+["167067","Pavimentos",10,2,2,3,"vial",["167032","167037"]],
+["167082","Seminario de Tesis",10,2,2,3,"inv",["167081"]],
+["167083","Ingeniería Sismo Resistente",10,2,2,3,"est",["167038","167037"]],
+["167084","Valuación y Peritajes Técnicos",10,2,2,3,"cons",["167039","167053"]],
+["167085","Prácticas Preprofesionales II",10,2,2,3,"inv",["167081"]]],
+slots:[[1,"Electivo de estudios generales",2,"eegg",""],[2,"Electivo de estudios generales",2,"eegg",""],[7,"Electivo",3,"esp","cr:150"],[8,"Electivo",3,"esp","cr:174"],[9,"Electivo",3,"esp","cr:198"],[10,"Electivo",3,"esp","cr:222"]],
+electivos:[
+{g:"Estudios generales (ciclos I y II, 2 créditos)",a:"gen",t:"eegg",l:[["INE001","Proceso Cultural Andino",2,[]],["INE002","Programación y Computación",2,[]],["INE003","Dibujo Técnico",2,[],"En el plan 2018 es un electivo de Estudios Generales del área de Ingeniería (código INE003, 2 créditos). Lo piden Geometría Descriptiva, Topografía I y Dibujo Asistido por Computadora, así que conviene llevarlo en el ciclo I o II."],["INE004","Inglés para Escritura Académica",2,[]]]},
+{g:"Diseño estructural",a:"est",t:"esp",l:[["167048","Diseño en Acero y Madera",3,["167038"]],["167051","Puentes y Obras de Arte",3,["167037"]],["167069","Diseño en Albañilería",3,["167037"]],["167071","Análisis Estructural III",3,["167038"]],["167086","Métodos Numéricos",3,["167005"]]]},
+{g:"Diseño sismorresistente",a:"est",t:"esp",l:[["167087","Reforzamiento y Reparación de Estructuras",3,["167038"]],["167088","Técnicas de Modelamiento Sismorresistente",3,["167083"]]]},
+{g:"Construcción convencional",a:"cons",t:"esp",l:[["167060","Taller de Arquitectura y Urbanismo",3,["cr:100"]],["167089","Taller de Modelos a Escalas",3,["167010"]],["167090","Mecánica de Suelos Aplicada a Edificaciones",3,["167025"]]]},
+{g:"Construcción no convencional",a:"cons",t:"esp",l:[["167091","Instalaciones Especiales Ecológicas",3,["167076"]],["167092","Construcciones Especiales",3,["167031"]],["167093","Productividad en Obras",3,["cr:150"]]]},
+{g:"Ingeniería vial",a:"vial",t:"esp",l:[["167055","Ingeniería de Transportes",3,["167032"]],["167061","Fotogrametría Digital",3,["167010"]],["167062","Cartografía Matemática",3,["167016"]],["167094","Mecánica de Suelos Aplicada a Obras Viales",3,["167025"]],["167065","Diseño Vial Aplicado",3,["167032"]],["167066","Ingeniería de Tránsito",3,["167032"]],["167095","Puertos y Aeropuertos",3,["167037","167067"]],["167096","Geodesia Satelital",3,["167016"]]]},
+{g:"Hidráulica",a:"hid",t:"esp",l:[["167047","Ingeniería de los Recursos Hidráulicos",3,["167080"]],["167070","Irrigación",3,["167080"]],["167064","Hidrografía",3,["167076"]]]},
+{g:"Gestión en la construcción",a:"cons",t:"esp",l:[["167097","Normatividad y Legislación en la Construcción",3,["167031"]],["167098","Economía y Finanzas",3,["167041","tx:Sociología"]],["167099","Historia de la Ingeniería Civil en el Perú y el Mundo",3,[]]]},
+{g:"Desarrollo sostenible",a:"graf",t:"esp",l:[["167100","Cartografía",3,["167016"]],["167101","Catastro",3,["167100"]]]}]}
+};
+// Equivalencias 2018 → 2023 (referenciales: por nombre y contenido; no es la tabla oficial)
+const EQ=[["eg101","INO101"],["eg102","INO102"],["eg103","INO103"],["eg104","INO104"],["eg106","INO106"],["eg202","INO202"],["eg203","INO203"],["eg204","INO204"],["eg205","INO205"],["eg206","INO206"],["eg207","22167AO001"],["INE003","22167AO002"],
+["167074","22167CO008"],["167075","22167DO015"],["167004","22167DO017"],["167006","22167BO002"],["167010","22167CO010"],["131002","22167CO011"],["167008","22167CO012"],["162001","22167CO009"],["171002","22167BO001"],["167005","22167DO016"],["167009","22167DO018"],["167076","22167DO021"],["167013","22167DO020"],["142001","22167CO013"],
+["167023","22167EO022"],["167017","22167EO024"],["167018","22167EO025"],["167020","22167DO019"],["167024","22167EO027"],["167021","22167FO029"],["167031","22167FO034"],["167026","22167HO046"],["167077","22167FO035"],["167019","22167FO031"],["167030","22167FO030"],["167033","22167GO040"],["167029","22167GO041"],["167038","22167GO039"],["167080","22167GO036"],["167032","22167GO038"],["167025","22167GO037"],
+["167036","22167JO059"],["167037","22167HO047"],["167053","22167IO054"],["167081","22167IO055"],["167082","22167JO058"],["167083","22167IO051"],["167067","22167IO050"],["167054","22167JO057"],["167051","22167JO060"],["167069","22167JO061"],["167090","22167HO048"],
+["167092","167E026"],["167093","167E027"],["167015","167E028"],["167042","167E029"],["167043","167E032"],["167084","167E031"],["167066","167E021"]];
+const TAGS=["Mucha teoría","Mucho cálculo","Harto laboratorio","Examen difícil","Trabajo en grupo","Mucha lectura","Proyecto final","Exige software","Útil para la chamba","Se aprende mucho"];
+const REC_T={apuntes:"Apuntes",examen:"Exámenes pasados",video:"Video",libro:"Libro",software:"Software",otro:"Otro"};
+const MOTIVOS=["Ofensivo o ataca a alguien","Nombra a un profesor","Spam o publicidad","Información falsa"];
+const REP_LIM=3; // reportes de personas distintas para ocultar un comentario o recurso
+const PROF=/(^|[^\p{L}])(?:[Pp]rofe(?:sor|sora)?|PROFE(?:SOR|SORA)?|[Dd]ocente|[Ii]ng(?:enier[oa])?|[Dd]ra?|[Mm]a?g|[Ll]ic|[Mm]aestr[oa]|[Mm]iss)\.?\s+\p{Lu}\p{Ll}{2,}/u;
+
+// ====== utilidades ======
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ROM=["","I","II","III","IV","V","VI","VII","VIII","IX","X"];
+const slug=n=>n.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2800)};
+const starStr=n=>"★★★★★".slice(0,Math.round(n))+"☆☆☆☆☆".slice(0,5-Math.round(n));
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+const rk=r=>"r:"+r.curso+"|"+r.uid;
+const xk=x=>"x:"+x.id;
+const safeUrl=u=>/^https:\/\/[^\s"'<>]{4,490}$/.test(u||"")?u:"";
+
+let plan=ls.get("malla.plan","2023"), mode="area", areaF=null, openId=null, sim=false, crit=false, CR={N:0,slack:{}};
+let idx={}, apr=new Set(), cart=new Set(), simMax=ls.get("malla.max",22);
+let reviews=[], votes=[], reports=[], recs=[];
+let VC=new Map(), RC=new Map(), myV=new Set(), myR=new Set();
+let form={e:0,d:0,tags:[]}, repOpen=null, showHid=new Set();
+
+function idsOf(p){const P=PLANES[p],s=new Set(P.cursos.map(c=>c[0]));P.electivos.forEach(g=>g.l.forEach(e=>s.add(e[0])));return [...s]}
+function allOf(p){const P=PLANES[p],m={};P.cursos.forEach(c=>m[c[0]]={id:c[0],nm:c[1],cr:c[5],ci:c[2],ob:true});P.electivos.forEach(g=>g.l.forEach(e=>{if(!m[e[0]])m[e[0]]={id:e[0],nm:e[1],cr:e[2],ci:99,ob:false}}));return m}
+function build(){
+ const P=PLANES[plan]; idx={};
+ P.cursos.forEach(c=>idx[c[0]]={id:c[0],nm:c[1],ci:c[2],ht:c[3],hp:c[4],cr:c[5],a:c[6],pre:c[7],nota:c[8]||"",tipo:"ob"});
+ P.electivos.forEach(g=>g.l.forEach(e=>{if(!idx[e[0]])idx[e[0]]={id:e[0],nm:e[1],ci:0,ht:0,hp:0,cr:e[2],a:g.a,pre:e[3],nota:e[4]||"",tipo:"el",grupo:g.g,t:g.t}}));
+ Object.values(idx).forEach(c=>{c.key=slug(c.nm);c.abre=[]});
+ Object.values(idx).forEach(c=>c.pre.forEach(p=>idx[p]&&idx[p].abre.push(c.id)));
+ apr=new Set(ls.get("malla.apr."+plan,[]).filter(id=>idx[id]));
+ cart=new Set(ls.get("malla.cart."+plan,[]).filter(id=>idx[id]));
+}
+const credApr=()=>[...apr].reduce((s,id)=>s+(idx[id]?.cr||0),0);
+const preOk=(p,cr)=>p.startsWith("cr:")?cr>=+p.slice(3):p.startsWith("tx:")?true:apr.has(p);
+const locked=c=>{const cr=credApr();return !c.pre.every(p=>preOk(p,cr))};
+const preLabel=p=>p.startsWith("cr:")?p.slice(3)+" créditos aprobados":p.startsWith("tx:")?p.slice(3)+" (no figura en este plan)":(idx[p]?.nm||p);
+const visible=k=>(RC.get(k)||0)<REP_LIM;
+
+function tally(){VC=new Map();RC=new Map();myV=new Set();myR=new Set();
+ const seen=new Set();
+ votes.forEach(v=>{const u=v.k+"#"+v.uid;if(seen.has(u))return;seen.add(u);VC.set(v.k,(VC.get(v.k)||0)+1);if(v.uid===Store.uid)myV.add(v.k)});
+ reports.forEach(v=>{const u=v.k+"#"+v.uid+"#r";if(seen.has(u))return;seen.add(u);RC.set(v.k,(RC.get(v.k)||0)+1);if(v.uid===Store.uid)myR.add(v.k)});
+}
+function stats(key){const r=reviews.filter(x=>x.curso===key&&visible(rk(x)));if(!r.length)return null;
+ const tg={};r.forEach(x=>(x.etiquetas||[]).forEach(t=>tg[t]=(tg[t]||0)+1));
+ return {n:r.length,e:r.reduce((s,x)=>s+x.estrellas,0)/r.length,d:r.reduce((s,x)=>s+x.dificultad,0)/r.length,tags:Object.entries(tg).sort((a,b)=>b[1]-a[1])}}
+function heatColor(v,kind){ // v 1..5
+ const t=(v-1)/4;const stops=kind==="dif"?[[253,230,138],[245,158,11],[185,28,28]]:[[254,202,202],[253,230,138],[22,163,74]];
+ const [a,b,u]=t<.5?[stops[0],stops[1],t*2]:[stops[1],stops[2],(t-.5)*2];
+ return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*u)).join(",")})`}
+
+// ====== ruta crítica ======
+// Cadena de requisitos de lo que falta: un curso va como pronto un ciclo después de sus requisitos pendientes.
+function computeCrit(){
+ const nodes=new Set();
+ const add=id=>{if(nodes.has(id)||apr.has(id)||!idx[id])return;nodes.add(id);idx[id].pre.forEach(add)};
+ PLANES[plan].cursos.forEach(c=>add(c[0]));
+ const ES={},H={};
+ const es=id=>ES[id]??(ES[id]=1+Math.max(0,...idx[id].pre.filter(p=>nodes.has(p)).map(es)));
+ const h=id=>H[id]??(H[id]=1+Math.max(0,...idx[id].abre.filter(p=>nodes.has(p)).map(h)));
+ let N=0;nodes.forEach(id=>N=Math.max(N,es(id)));
+ const slack={};nodes.forEach(id=>slack[id]=N-(es(id)+h(id)-1));
+ return {N,slack,ES};
+}
+
+function card(c){
+ const s=stats(c.key), ok=apr.has(c.id), lk=!ok&&locked(c), cr=CR.slack[c.id]===0;
+ let h="";if(mode!=="area")h=s?heatColor(mode==="dif"?s.d:s.e,mode):"light-dark(#e7e2de,#3a302d)";
+ const code=c.id.startsWith("eg")?"":c.id;
+ return `<div class="cur${ok?" ok":""}${lk?" lock":""}${cart.has(c.id)?" cart":""}${cr?" crit":""}" data-id="${esc(c.id)}" role="button" tabindex="0" style="--c:var(--${c.a})${h?`;--h:${h}`:""}" aria-label="${esc(c.nm)}">
+ <span class="cd">${esc(code)||"&nbsp;"}</span><span class="nm">${esc(c.nm)}</span>
+ <span class="ft"><span class="cr">${c.cr} cr</span>${s?`<span class="op"><span class="stars">★</span>${s.e.toFixed(1)} · ${s.n}</span>`:""}<span class="badge bc">matrícula</span><span class="badge bk2">crítico</span></span>
+ <button class="ck" data-ck="${esc(c.id)}" aria-label="${ok?"Desmarcar":"Marcar"} ${esc(c.nm)} como aprobado" aria-pressed="${ok}">${CHECK}</button></div>`}
+
+function render(){
+ const P=PLANES[plan];
+ CR=computeCrit();
+ document.body.className=[mode==="area"?"":"m-"+mode,crit?"m-crit":"",sim?"m-sim":""].join(" ").trim();
+ $("#p2023").setAttribute("aria-pressed",plan==="2023");$("#p2018").setAttribute("aria-pressed",plan==="2018");
+ $("#bSim").setAttribute("aria-pressed",sim);$("#bCrit").setAttribute("aria-pressed",crit);
+ const ca=credApr(),cols=[];
+ for(let ci=1;ci<=10;ci++){
+  const cs=P.cursos.filter(c=>c[2]===ci).map(c=>idx[c[0]]);
+  const sl=P.slots.filter(s=>s[0]===ci);
+  const cr=cs.reduce((s,c)=>s+c.cr,0)+sl.reduce((s,x)=>s+x[2],0);
+  cols.push(`<div class="col"><div class="colh"><b>Ciclo ${ROM[ci]}</b><small>${cr} créditos</small></div>${cs.map(card).join("")}${sl.map(x=>{
+   const lk=x[4]&&ca<+x[4].slice(3);
+   return `<button class="cur slot${lk?" lock":""}" data-slot="${x[3]}" style="--c:var(--ele)"><span class="cd">${x[4]?"Requiere "+x[4].slice(3)+" cr":"Electivo"}</span><span class="nm">${esc(x[1])}</span><span class="ft"><span class="cr">${x[2]} cr</span> elige de la lista ↓</span></button>`}).join("")}</div>`);
+ }
+ $("#grid").innerHTML=cols.join("");
+ // electivos
+ const eCr=P.slots.reduce((s,x)=>s+x[2],0);
+ const eApr=[...apr].filter(id=>idx[id].tipo==="el").reduce((s,id)=>s+idx[id].cr,0);
+ $("#eleTxt").textContent=`Este plan exige ${eCr} créditos electivos. Llevas ${eApr}. Marca los que aprobaste y deja tu opinión: así otros eligen mejor.`;
+ $("#eleList").innerHTML=P.electivos.map(g=>`<div class="eg" data-t="${g.t}"><h3 style="--c:var(--${g.a})"><i></i>${esc(g.g)}</h3><div class="el">${g.l.map(e=>card(idx[e[0]])).join("")}</div></div>`).join("");
+ $("#srcNote").textContent="Fuente: "+P.fuente+" Proyecto estudiantil no oficial: verifica con la Escuela antes de matricularte.";
+ // leyenda
+ const used=[...new Set(Object.values(idx).map(c=>c.a))];
+ $("#legend").innerHTML=used.map(a=>`<button class="chip" data-a="${a}" style="--c:var(--${a})" aria-pressed="${areaF===a}"><i></i>${AREAS[a]}</button>`).join("");
+ $("#heatTxt").textContent=mode==="dif"?"fácil → difícil · gris: sin opiniones aún":"mal valorado → muy bien valorado · gris: sin opiniones aún";
+ const nCrit=Object.values(CR.slack).filter(v=>v===0).length;
+ $("#critTxt").innerHTML=CR.N?`Con lo que te falta, necesitas <b>al menos ${CR.N} ciclo${CR.N===1?"":"s"}</b> más por la cadena de requisitos. Los <b>${nCrit} cursos en rojo</b> son tu ruta crítica: si jalas uno o lo dejas para después, te atrasas. No considera el tope de créditos ni si el curso se dicta solo en semestre par o impar.`:"Ya aprobaste todos los cursos obligatorios de este plan.";
+ $("#hint").innerHTML=sim?"<b>Modo matrícula:</b> toca los cursos para agregarlos o quitarlos de tu matrícula simulada · el círculo sigue marcando aprobados.":"Toca un curso para ver detalles, opiniones y recursos · el círculo lo marca como aprobado · pasa el cursor para ver <b style=\"color:var(--acc)\">qué pide</b> y qué abre.";
+ $("#stats").innerHTML=statsHTML();
+ progress();applyFilter();simbar();
+}
+function progress(){
+ const t=PLANES[plan].total,c=credApr(),p=Math.min(100,Math.round(c/t*100));
+ $("#pct").textContent=p+"%";$("#barI").style.width=p+"%";
+ const n=apr.size;
+ $("#progTxt").textContent=`${c} de ${t} créditos aprobados · ${n} curso${n===1?"":"s"} · plan ${plan}`;
+}
+function applyFilter(){
+ const q=slug($("#q").value||"");
+ document.querySelectorAll(".cur[data-id]").forEach(el=>{
+  const c=idx[el.dataset.id];const mq=!q||c.key.includes(q)||slug(c.id).includes(q);
+  const ma=!areaF||c.a===areaF;
+  el.classList.toggle("dim",!(mq&&ma));el.classList.toggle("hit",!!q&&mq);
+ });
+}
+function hl(id,on){
+ const c=idx[id];if(!c)return;
+ c.pre.forEach(p=>document.querySelectorAll(`.cur[data-id="${CSS.escape(p)}"]`).forEach(e=>e.classList.toggle("req",on)));
+ c.abre.forEach(p=>document.querySelectorAll(`.cur[data-id="${CSS.escape(p)}"]`).forEach(e=>e.classList.toggle("abre",on)));
+}
+function refresh(){const y=scrollY;render();scrollTo(0,y)}
+function toggle(id){
+ apr.has(id)?apr.delete(id):apr.add(id);ls.set("malla.apr."+plan,[...apr]);
+ refresh();if(openId===id)panel(id,true);
+}
+function toggleCart(id){
+ cart.has(id)?cart.delete(id):cart.add(id);ls.set("malla.cart."+plan,[...cart]);
+ refresh();const b=$("#cartB");if(b&&openId===id)b.textContent=cart.has(id)?"Quitar de mi matrícula":"Agregar a mi matrícula";
+}
+
+// ====== estadísticas por ciclo ======
+function statsHTML(){
+ const P=PLANES[plan],rows=[];let best=null;
+ for(let ci=1;ci<=10;ci++){
+  let w=0,sd=0,n=0,top=null;
+  P.cursos.filter(c=>c[2]===ci).forEach(c=>{const x=idx[c[0]],s=stats(x.key);if(!s)return;w+=x.cr;sd+=s.d*x.cr;n+=s.n;if(!top||s.d>top.s.d)top={x,s}});
+  const d=w?sd/w:0;rows.push({ci,d,n,top});if(w&&(!best||d>best.d))best={ci,d};
+ }
+ const withS=Object.values(idx).map(c=>({c,s:stats(c.key)})).filter(x=>x.s);
+ if(!withS.length)return `<div class="note">Aún no hay opiniones en este plan. Cuando la gente opine, aquí verás qué ciclo pesa más, los cursos más difíciles y los mejor valorados.</div>`;
+ const tg={};reviews.filter(r=>visible(rk(r))).forEach(r=>(r.etiquetas||[]).forEach(t=>tg[t]=(tg[t]||0)+1));
+ const li=(arr,f)=>arr.map(x=>`<li>${esc(x.c.nm)} <small class="msg">${f(x)}</small></li>`).join("");
+ const dif=[...withS].sort((a,b)=>b.s.d-a.s.d).slice(0,5), val=[...withS].sort((a,b)=>b.s.e-a.s.e||b.s.n-a.s.n).slice(0,5);
+ const nOp=withS.reduce((s,x)=>s+x.s.n,0);
+ return rows.map(r=>`<div class="srow"><b>Ciclo ${ROM[r.ci]}</b><div class="sbar" title="Dificultad ${r.d?r.d.toFixed(1):"sin datos"}"><i style="width:${r.d/5*100}%;--h:${r.d?heatColor(r.d,"dif"):"transparent"}"></i></div><small>${r.d?`<b>${r.d.toFixed(1)}</b> de 5 · ${r.n} opinión${r.n===1?"":"es"} · más difícil: ${esc(r.top.x.nm)}`:"sin opiniones aún"}</small></div>`).join("")+
+ `<div class="tops">
+  <div class="box"><h3>Ciclo más pesado</h3><div class="big-n">${best?"Ciclo "+ROM[best.ci]:"–"}</div><p class="msg">${best?`dificultad ${best.d.toFixed(1)} de 5`:""} · ${nOp} opiniones en total</p></div>
+  <div class="box"><h3>Más difíciles</h3><ol>${li(dif,x=>`dificultad ${x.s.d.toFixed(1)} · ${x.s.n} op.`)}</ol></div>
+  <div class="box"><h3>Mejor valorados</h3><ol>${li(val,x=>`★ ${x.s.e.toFixed(1)} · ${x.s.n} op.`)}</ol></div>
+  <div class="box"><h3>Etiquetas más usadas</h3><div class="pl" style="margin-top:8px">${Object.entries(tg).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([t,n])=>`<span>${esc(t)} · ${n}</span>`).join("")||'<span class="msg">Todavía nadie usa etiquetas</span>'}</div></div>
+ </div>`;
+}
+
+// ====== simulador de matrícula ======
+function simbar(){
+ if(!sim){$("#simIn").innerHTML="";return}
+ const cs=[...cart].map(id=>idx[id]).filter(Boolean), cr=cs.reduce((s,c)=>s+c.cr,0), ca=credApr(), w=[];
+ cs.forEach(c=>{if(apr.has(c.id))return w.push(`${c.nm}: ya lo aprobaste`);const f=c.pre.filter(p=>!preOk(p,ca));if(f.length)w.push(`${c.nm}: te falta ${f.map(preLabel).join(", ")}`)});
+ if(cr>simMax)w.push(`Te pasas ${cr-simMax} crédito${cr-simMax===1?"":"s"} del máximo (${simMax})`);
+ const ss=cs.map(c=>stats(c.key)).filter(Boolean), dEst=ss.length?ss.reduce((s,x)=>s+x.d,0)/ss.length:0;
+ const nCr=cs.filter(c=>CR.slack[c.id]===0).length;
+ $("#simIn").innerHTML=`<div class="sim-h"><b>Mi matrícula</b><span>${cs.length} curso${cs.length===1?"":"s"} · <b>${cr}</b> créditos</span>
+  <label class="lbl">Máximo <input id="smax" type="number" min="1" max="40" value="${simMax}"></label>
+  ${dEst?`<span class="lbl">dificultad estimada <b style="color:var(--ink)">${dEst.toFixed(1)}</b>/5</span>`:""}
+  ${nCr?`<span class="lbl">${nCr} de tu ruta crítica</span>`:""}
+  <button class="mini" id="sSug">Sugerir matrícula</button><button class="mini" id="sClr">Vaciar</button><button class="mini" id="sOut">Salir</button></div>
+  <div class="simlist">${cs.length?cs.map(c=>`<button class="mini" data-uncart="${esc(c.id)}" aria-label="Quitar ${esc(c.nm)}">${esc(c.nm)} · ${c.cr} cr ×</button>`).join(""):'<span class="msg">Toca cursos en la malla para armar tu matrícula, o usa "Sugerir matrícula".</span>'}</div>
+  ${w.length?`<ul class="warn">${w.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:cs.length?`<span class="okm">Todo en orden: cumples los requisitos y estás dentro del máximo.</span>`:""}`;
+}
+function suggest(){
+ const ca=credApr(),pend=Object.values(idx).filter(c=>c.tipo==="ob"&&!apr.has(c.id)&&c.pre.every(p=>preOk(p,ca)));
+ pend.sort((a,b)=>(CR.slack[a.id]??9)-(CR.slack[b.id]??9)||a.ci-b.ci);
+ cart=new Set();let s=0;pend.forEach(c=>{if(s+c.cr<=simMax){cart.add(c.id);s+=c.cr}});
+ ls.set("malla.cart."+plan,[...cart]);refresh();toast(cart.size?"Primero tu ruta crítica, luego los ciclos más bajos":"No hay cursos obligatorios disponibles");
+}
+
+// ====== panel del curso ======
+const myReview=k=>reviews.find(r=>r.curso===k&&r.uid===Store.uid);
+function panel(id,keepForm){
+ const c=idx[id];if(!c)return;if(openId!==id){repOpen=null}openId=id;
+ const mine=myReview(c.key);
+ if(!keepForm)form=mine?{e:mine.estrellas,d:mine.dificultad,tags:[...(mine.etiquetas||[])]}:{e:0,d:0,tags:[]};
+ const otro=plan==="2023"?"2018":"2023";
+ const twin=PLANES[otro].cursos.find(x=>slug(x[1])===c.key)||PLANES[otro].electivos.flatMap(g=>g.l).find(x=>slug(x[1])===c.key);
+ const cr=credApr(), sl=CR.slack[id];
+ const slk=apr.has(id)||sl===undefined?"":sl===0?`<p class="slk z"><b>Está en tu ruta crítica.</b> Si lo jalas o lo dejas para después, tu egreso se atrasa al menos un ciclo.</p>`:`<p class="slk">Holgura: puedes postergarlo hasta <b>${sl} ciclo${sl===1?"":"s"}</b> sin atrasar tu egreso (según la cadena de requisitos).</p>`;
+ const keep=keepForm&&$("#ft")?{a:$("#fa").value,p:$("#fp").value,t:$("#ft").value}:null;
+ $("#panel").innerHTML=`<div class="ph" style="--c:var(--${c.a})"><button class="x" id="cls" aria-label="Cerrar">×</button>
+ <div class="cd">${esc(c.id.startsWith("eg")?"Estudios generales":c.id)} · ${c.tipo==="el"?"Electivo · "+esc(c.grupo):"Ciclo "+ROM[c.ci]}</div><h2>${esc(c.nm)}</h2>
+ <div class="meta"><span>${c.cr} créditos</span>${c.tipo==="ob"?`<span>${c.ht} h teoría</span><span>${c.hp} h práctica</span>`:""}<span>${AREAS[c.a]}</span></div></div>
+ <div class="pb">
+ <div class="big"><button id="tg">${apr.has(id)?"✓ Aprobado · desmarcar":"Marcar como aprobado"}</button><button id="cartB" class="alt">${cart.has(id)?"Quitar de mi matrícula":"Agregar a mi matrícula"}</button></div>
+ ${slk}
+ <h4>Prerrequisitos</h4><div class="pl">${c.pre.length?c.pre.map(p=>idx[p]?`<button data-go="${esc(p)}" class="${preOk(p,cr)?"okp":""}">${preOk(p,cr)?"✓ ":""}${esc(preLabel(p))}</button>`:`<span class="${preOk(p,cr)?"okp":""}">${esc(preLabel(p))}</span>`).join(""):"<span>Ninguno</span>"}</div>
+ <h4>Abre</h4><div class="pl">${c.abre.length?c.abre.map(p=>`<button data-go="${esc(p)}">${esc(idx[p].nm)}</button>`).join(""):"<span>No es requisito de otro curso</span>"}</div>
+ ${c.nota?`<p class="msg">Nota: ${esc(c.nota)}</p>`:""}
+ ${twin?`<p class="msg">También existe en el plan ${otro} (${esc(twin[0].startsWith("eg")?"sin código":twin[0])}). Las opiniones y recursos se comparten entre ambos planes.</p>`:""}
+ <h4>Lo que dicen los estudiantes</h4>
+ <div id="pSum"></div>
+ <form id="fr"><b id="frT">${mine?"Editar tu opinión":"Deja tu opinión"}</b>
+  <label>Valoración general<div class="pick st" data-f="e">${[1,2,3,4,5].map(n=>`<button type="button" data-v="${n}" class="${form.e>=n?"on":""}" aria-label="${n} estrellas">★</button>`).join("")}</div></label>
+  <label>Dificultad (1 muy fácil · 5 muy difícil)<div class="pick" data-f="d">${[1,2,3,4,5].map(n=>`<button type="button" data-v="${n}" class="${form.d===n?"on":""}">${n}</button>`).join("")}</div></label>
+  <label>Etiquetas (hasta 4)<div class="tagp">${TAGS.map(t=>`<button type="button" data-tag="${esc(t)}" class="${form.tags.includes(t)?"on":""}" aria-pressed="${form.tags.includes(t)}">${esc(t)}</button>`).join("")}</div></label>
+  <div class="row2"><label>Alias (opcional)<input id="fa" maxlength="40" placeholder="Anónimo" value="${esc(keep?keep.a:mine?.alias||ls.get("malla.alias",""))}"></label>
+  <label>Semestre cursado<input id="fp" maxlength="12" placeholder="2025-I" value="${esc(keep?keep.p:mine?.periodo||"")}"></label></div>
+  <label>Comentario y consejos<textarea id="ft" maxlength="600" placeholder="¿Qué tal la carga, los exámenes, qué recomiendas para aprobar? Habla del curso, sin nombres de profesores.">${esc(keep?keep.t:mine?.texto||"")}</textarea></label>
+  <button class="send" type="submit">${mine?"Guardar cambios":"Publicar opinión"}</button>
+  <span class="msg" id="fmsg">${esc(Store.label())}</span>
+ </form>
+ <h4>Opiniones</h4><div id="rvs"></div>
+ <h4>Banco de recursos</h4><div id="recL"></div>
+ <form id="frec"><b>Comparte un recurso</b>
+  <label>Título<input id="rt" maxlength="100" placeholder="Solucionario del 2.º parcial 2024-II"></label>
+  <div class="row2"><label>Enlace (https)<input id="ru" type="url" maxlength="490" placeholder="https://drive.google.com/…"></label>
+  <label>Tipo<select id="rk">${Object.entries(REC_T).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></label></div>
+  <button class="send" type="submit">Compartir recurso</button>
+  <span class="msg" id="rmsg">Solo enlaces https. No compartas material con derechos de autor sin permiso.</span>
+ </form>
+ </div>`;
+ paintLive();
+ $("#panel").classList.add("on");$("#panel").setAttribute("aria-hidden","false");$("#ov").classList.add("on");
+}
+function paintLive(){
+ if(!openId||!$("#rvs"))return;const c=idx[openId];if(!c)return;
+ const s=stats(c.key);
+ $("#pSum").innerHTML=`<div class="sum"><div><b>${s?s.e.toFixed(1):"–"}</b><small>valoración</small></div><div><b>${s?s.d.toFixed(1):"–"}</b><small>dificultad</small></div><div><b>${s?s.n:0}</b><small>opiniones</small></div></div>${s&&s.tags.length?`<div class="pl" style="margin-top:8px">${s.tags.map(([t,n])=>`<span>${esc(t)} · ${n}</span>`).join("")}</div>`:""}`;
+ const rs=reviews.filter(r=>r.curso===c.key).sort((a,b)=>(VC.get(rk(b))||0)-(VC.get(rk(a))||0)||b.ts-a.ts);
+ $("#rvs").innerHTML=rs.length?rs.map(r=>{const k=rk(r),own=r.uid===Store.uid,nv=VC.get(k)||0;
+  if(!own&&!visible(k)&&!showHid.has(k))return `<div class="rv"><p class="msg">Opinión oculta por reportes de otros estudiantes. <button class="mini" data-show="${esc(k)}">Ver igual</button></p></div>`;
+  return `<div class="rv"><div class="h"><b>${esc(r.alias||"Anónimo")}</b><span class="stars">${starStr(r.estrellas)}</span><span class="bk" style="--b:${heatColor(r.dificultad,"dif")};color:#1d1716">dificultad ${r.dificultad}</span>${r.periodo?`<span class="tag">${esc(r.periodo)}</span>`:""}<span class="tag">plan ${esc(r.plan)}</span></div>
+  ${(r.etiquetas||[]).length?`<div class="tg2">${r.etiquetas.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}
+  ${r.texto?`<p>${esc(r.texto)}</p>`:""}
+  <div class="acts2">${own?`<span class="msg">Útil para ${nv} persona${nv===1?"":"s"}</span><button class="mine" data-del="1">borrar la mía</button>`:`<button class="mini" data-vote="${esc(k)}" aria-pressed="${myV.has(k)}">Útil · ${nv}</button>${repUI(k)}`}</div></div>`}).join(""):`<p class="msg">Todavía no hay opiniones. Sé la primera persona en opinar.</p>`;
+ const xs=recs.filter(x=>x.curso===c.key).sort((a,b)=>b.ts-a.ts);
+ $("#recL").innerHTML=xs.length?xs.map(x=>{const k=xk(x),own=x.uid===Store.uid,u=safeUrl(x.u);
+  if(!own&&!visible(k)&&!showHid.has(k))return `<div class="rec"><span class="msg">Recurso oculto por reportes.</span><button class="mini" data-show="${esc(k)}">Ver igual</button></div>`;
+  return `<div class="rec"><span class="tag">${esc(REC_T[x.k]||"Otro")}</span>${u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer nofollow ugc">${esc(x.t)}</a>`:`<span>${esc(x.t)}</span>`}<small>${esc(u.replace(/^https:\/\//,"").split("/")[0])}</small>
+  <span class="acts2" style="margin:0">${own?`<button class="mine" data-delrec="${esc(x.id)}">borrar</button>`:repUI(k)}</span></div>`}).join(""):`<p class="msg">Aún no hay recursos. Comparte apuntes, exámenes pasados o videos que te sirvieron.</p>`;
+}
+function repUI(k){
+ if(myR.has(k))return `<span class="msg">Reportado</span>`;
+ if(repOpen!==k)return `<button class="mini red" data-rep="${esc(k)}">Reportar</button>`;
+ return `<select id="repM" aria-label="Motivo del reporte" style="min-height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:14px">${MOTIVOS.map(m=>`<option>${esc(m)}</option>`).join("")}</select><button class="mini red" data-repsend="${esc(k)}">Enviar reporte</button><button class="mini" data-repcancel="1">Cancelar</button>`;
+}
+function closeP(){openId=null;$("#panel").classList.remove("on");$("#panel").setAttribute("aria-hidden","true");$("#ov").classList.remove("on")}
+const act=async(p,ok)=>{try{await p;if(ok)toast(ok)}catch(err){toast(Store.err(err))}};
+
+$("#panel").addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+ if(t.id==="cls")return closeP();
+ if(t.id==="tg")return toggle(openId);
+ if(t.id==="cartB")return toggleCart(openId);
+ if(d.go)return panel(d.go);
+ if(d.v){const f=t.parentElement.dataset.f;form[f]=+d.v;
+  t.parentElement.querySelectorAll("button").forEach(b=>b.classList.toggle("on",f==="e"?+b.dataset.v<=form.e:+b.dataset.v===form.d));return}
+ if(d.tag){const i=form.tags.indexOf(d.tag);if(i>=0)form.tags.splice(i,1);else if(form.tags.length<4)form.tags.push(d.tag);else return toast("Máximo 4 etiquetas");
+  t.classList.toggle("on",form.tags.includes(d.tag));t.setAttribute("aria-pressed",form.tags.includes(d.tag));return}
+ if(d.vote)return act(Store.vote(d.vote,!myV.has(d.vote)));
+ if(d.rep){repOpen=d.rep;return paintLive()}
+ if(d.repcancel){repOpen=null;return paintLive()}
+ if(d.repsend){const m=$("#repM")?.value||MOTIVOS[0];repOpen=null;return act(Store.report(d.repsend,m),"Gracias, lo revisaremos")}
+ if(d.show){showHid.add(d.show);return paintLive()}
+ if(d.delrec)return act(Store.delRec(d.delrec),"Recurso borrado");
+ if(d.del)return act(Store.remove(idx[openId].key),"Opinión borrada");
+});
+$("#panel").addEventListener("submit",async e=>{
+ e.preventDefault();const c=idx[openId];
+ if(e.target.id==="frec"){
+  const t=$("#rt").value.trim().slice(0,100),u=$("#ru").value.trim(),k=$("#rk").value;
+  if(t.length<3)return $("#rmsg").textContent="Ponle un título.";
+  if(!safeUrl(u))return $("#rmsg").textContent="El enlace debe empezar con https://";
+  if(PROF.test(t))return $("#rmsg").textContent="Quita el nombre del profesor del título.";
+  const b=e.target.querySelector(".send");b.disabled=true;
+  try{await Store.addRec({curso:c.key,t,u,k});$("#rt").value="";$("#ru").value="";toast("¡Gracias por compartir!")}catch(err){$("#rmsg").textContent=Store.err(err)}finally{b.disabled=false}
+  return}
+ if(!form.e||!form.d){$("#fmsg").textContent="Elige estrellas y dificultad.";return}
+ const texto=$("#ft").value.trim().slice(0,600);
+ if(PROF.test(texto)){$("#fmsg").textContent="Quita el nombre del profesor: aquí se opina del curso, no de personas.";return}
+ const alias=$("#fa").value.trim().slice(0,40);ls.set("malla.alias",alias);
+ const r={curso:c.key,plan,alias,periodo:$("#fp").value.trim().slice(0,12),estrellas:form.e,dificultad:form.d,etiquetas:[...form.tags],texto};
+ const b=e.target.querySelector(".send");b.disabled=true;$("#fmsg").textContent="Guardando…";
+ try{await Store.save(r);$("#fmsg").textContent=Store.label();$("#frT").textContent="Editar tu opinión";b.textContent="Guardar cambios";toast("¡Gracias! Tu opinión ya se ve en la malla")}catch(err){$("#fmsg").textContent=Store.err(err)}finally{b.disabled=false}
+});
+
+// ====== almacenamiento (opiniones, votos, reportes, recursos) ======
+const Store={kind:"local",uid:ls.get("malla.uid",null),
+ label(){return this.kind==="local"?"Modo demostración: se guarda solo en este navegador.":this.kind==="claude"?"Lo verán todas las personas que abran esta malla.":"Es público y anónimo (salvo el alias que pongas)."},
+ err(e){const m=String(e?.message||e);return /permiss|denied|forbidden|refus|403|401/i.test(m)?"No tienes permiso para publicar aquí. Pide acceso de colaborador a quien comparte la malla.":"No se pudo guardar: "+m},
+ set(d){if(d.reviews)reviews=d.reviews;if(d.votes)votes=d.votes;if(d.reports)reports=d.reports;if(d.recs)recs=d.recs;tally();refresh();paintLive()},
+ _put(key,name,list){ls.set(key,list);this.set({[name]:list})},
+ async save(r){r.uid=this.uid;r.ts=Date.now();this._put("malla.local","reviews",[...reviews.filter(x=>!(x.curso===r.curso&&x.uid===this.uid)),r])},
+ async remove(k){this._put("malla.local","reviews",reviews.filter(x=>!(x.curso===k&&x.uid===this.uid)))},
+ async vote(k,on){const l=votes.filter(v=>!(v.k===k&&v.uid===this.uid));if(on)l.push({k,uid:this.uid});this._put("malla.votos","votes",l)},
+ async report(k,m){this._put("malla.rep","reports",[...reports.filter(v=>!(v.k===k&&v.uid===this.uid)),{k,uid:this.uid,m}])},
+ async addRec(x){this._put("malla.rec","recs",[...recs,{...x,id:Date.now().toString(36),uid:this.uid,ts:Date.now()}])},
+ async delRec(id){this._put("malla.rec","recs",recs.filter(x=>!(x.id===id&&x.uid===this.uid)))}};
+if(!Store.uid){Store.uid="u"+Math.random().toString(36).slice(2,12);ls.set("malla.uid",Store.uid)}
+
+// Base de datos de Claude: un documento por persona en "resenas" con r (opiniones), v (votos), rep (reportes) y rec (recursos).
+async function initClaude(){
+ if(!window.claude?.use)return false;
+ const db=await claude.use("db");if(!db)return false;
+ const user=await claude.use("user");const uid=user?await user.id():null;if(!uid)return false;
+ Store.kind="claude";Store.uid=uid;const path="resenas/"+uid;
+ db.collection("resenas").onSnapshot(snap=>{const R=[],V=[],P=[],X=[];
+  snap.docs.forEach(d=>{const o=d.data()||{};
+   Object.entries(o.r||{}).forEach(([k,v])=>v&&R.push({...v,curso:k,uid:d.id}));
+   (Array.isArray(o.v)?o.v:[]).forEach(k=>V.push({k,uid:d.id}));
+   (Array.isArray(o.rep)?o.rep:[]).forEach(x=>x&&P.push({k:x.k,m:x.m,uid:d.id}));
+   Object.entries(o.rec||{}).forEach(([id,x])=>x&&X.push({...x,id,uid:d.id}))});
+  Store.set({reviews:R,votes:V,reports:P,recs:X})},err=>console.warn(err));
+ let q=Promise.resolve();
+ const mut=fn=>(q=q.catch(()=>{}).then(async()=>{const s=await db.doc(path).get();const o=s.exists?JSON.parse(JSON.stringify(s.data()||{})):{};fn(o);await db.doc(path).set(o)}));
+ Store.save=r=>mut(o=>{o.r=o.r||{};o.r[r.curso]={plan:r.plan,alias:r.alias,periodo:r.periodo,estrellas:r.estrellas,dificultad:r.dificultad,etiquetas:r.etiquetas,texto:r.texto,ts:Date.now()}});
+ Store.remove=k=>mut(o=>{if(o.r)delete o.r[k]});
+ Store.vote=(k,on)=>mut(o=>{const l=(Array.isArray(o.v)?o.v:[]).filter(x=>x!==k);if(on)l.push(k);o.v=l});
+ Store.report=(k,m)=>mut(o=>{const l=(Array.isArray(o.rep)?o.rep:[]).filter(x=>x.k!==k);l.push({k,m});o.rep=l});
+ Store.addRec=x=>mut(o=>{o.rec=o.rec||{};o.rec[Date.now().toString(36)]={curso:x.curso,t:x.t,u:x.u,k:x.k,ts:Date.now()}});
+ Store.delRec=id=>mut(o=>{if(o.rec)delete o.rec[id]});
+ return true;
+}
+async function initSupabase(){
+ if(!SUPABASE_URL||!SUPABASE_ANON_KEY)return false;
+ await new Promise((ok,ko)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
+ const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ let {data:{session}}=await sb.auth.getSession();
+ if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}
+ Store.kind="supabase";Store.uid=session.user.id;
+ const chk=r=>{if(r.error)throw r.error;return r.data};
+ const load=async()=>{const [a,b,c,d]=await Promise.all([
+   sb.from("resenas").select("curso,plan,uid,alias,periodo,estrellas,dificultad,etiquetas,texto,creado").limit(5000),
+   sb.from("votos").select("clave,uid").limit(20000),
+   sb.from("reportes").select("clave,uid,motivo").limit(5000),
+   sb.from("recursos").select("id,curso,uid,titulo,url,tipo,creado").limit(5000)]);
+  Store.set({reviews:chk(a).map(x=>({...x,etiquetas:x.etiquetas||[],ts:Date.parse(x.creado)})),votes:chk(b).map(x=>({k:x.clave,uid:x.uid})),
+   reports:chk(c).map(x=>({k:x.clave,uid:x.uid,m:x.motivo})),recs:chk(d).map(x=>({id:String(x.id),curso:x.curso,uid:x.uid,t:x.titulo,u:x.url,k:x.tipo,ts:Date.parse(x.creado)}))})};
+ Store.save=async r=>{chk(await sb.from("resenas").upsert({uid:Store.uid,curso:r.curso,plan:r.plan,alias:r.alias||null,periodo:r.periodo||null,estrellas:r.estrellas,dificultad:r.dificultad,etiquetas:r.etiquetas,texto:r.texto||null,creado:new Date().toISOString()},{onConflict:"curso,uid"}));await load()};
+ Store.remove=async k=>{chk(await sb.from("resenas").delete().eq("curso",k).eq("uid",Store.uid));await load()};
+ Store.vote=async(k,on)=>{chk(on?await sb.from("votos").insert({clave:k}):await sb.from("votos").delete().eq("clave",k).eq("uid",Store.uid));await load()};
+ Store.report=async(k,m)=>{chk(await sb.from("reportes").upsert({clave:k,uid:Store.uid,motivo:m},{onConflict:"clave,uid"}));await load()};
+ Store.addRec=async x=>{chk(await sb.from("recursos").insert({curso:x.curso,titulo:x.t,url:x.u,tipo:x.k}));await load()};
+ Store.delRec=async id=>{chk(await sb.from("recursos").delete().eq("id",+id).eq("uid",Store.uid));await load()};
+ await load();setInterval(()=>load().catch(()=>{}),60000);
+ return true;
+}
+
+// ====== diálogos: equivalencias y compartir ======
+const dlg=$("#dlg");
+function openDlg(t,html){$("#dlgT").textContent=t;$("#dlgB").innerHTML=html;if(!dlg.open)dlg.showModal()}
+$("#dlgX").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+const sameNm=(a,b)=>slug(a).replace(/-i$/,"")===slug(b).replace(/-i$/,"");
+function eqPairs(){
+ const A=allOf("2018"),B=allOf("2023"),out=[],seen=new Set();
+ EQ.forEach(([a,b])=>{if(A[a]&&B[b]){out.push([A[a],B[b]]);seen.add(a)}});
+ Object.values(A).forEach(a=>{if(seen.has(a.id))return;const b=Object.values(B).find(x=>slug(x.nm)===slug(a.nm));if(b){out.push([a,b]);seen.add(a.id)}});
+ return out.sort((x,y)=>x[0].ci-y[0].ci);
+}
+function openEq(){
+ const pairs=eqPairs(),a18=new Set(ls.get("malla.apr.2018",[])),A=allOf("2018"),B=allOf("2023");
+ const used18=new Set(pairs.map(p=>p[0].id)),used23=new Set(pairs.map(p=>p[1].id));
+ const mine=pairs.filter(p=>a18.has(p[0].id));
+ const sin=Object.values(A).filter(c=>c.ob&&!used18.has(c.id)),nuevos=Object.values(B).filter(c=>c.ob&&!used23.has(c.id));
+ openDlg("Equivalencias 2018 → 2023",`<p>Tabla referencial armada comparando nombres y contenidos de ambos planes. <b>No es la tabla oficial de convalidación</b>: confírmala en la Escuela antes de hacer trámites.</p>
+ <p>Tienes <b>${a18.size}</b> curso${a18.size===1?"":"s"} aprobado${a18.size===1?"":"s"} en el plan 2018; <b>${mine.length}</b> tienen equivalente en el 2023.</p>
+ <div class="dact"><button class="go" id="eqGo" ${mine.length?"":"disabled"}>Marcar mis equivalentes en el plan 2023</button><label class="lbl"><input type="checkbox" id="eqAp" checked style="min-height:0;width:20px;height:20px;vertical-align:middle"> incluir las aproximadas (≈)</label></div>
+ <div class="eqr hd"><span>Plan 2018</span><span></span><span>Plan 2023</span><span class="ap">tipo</span></div>
+ ${pairs.map(([a,b])=>{const eq=sameNm(a.nm,b.nm);return `<div class="eqr"><span class="${a18.has(a.id)?"yes":""}">${a18.has(a.id)?"✓ ":""}${esc(a.nm)} · ${a.cr} cr</span><span>→</span><span>${esc(b.nm)} · ${b.cr} cr</span><span class="ap">${eq?"igual":"≈ aprox."}${a.cr!==b.cr?" · otros cr":""}</span></div>`}).join("")}
+ <h3 style="margin:18px 0 6px">Del 2018 sin equivalente directo</h3><div class="pl">${sin.map(c=>`<span>${esc(c.nm)}</span>`).join("")||"<span>Ninguno</span>"}</div>
+ <h3 style="margin:18px 0 6px">Nuevos en el 2023</h3><div class="pl">${nuevos.map(c=>`<span>${esc(c.nm)}</span>`).join("")||"<span>Ninguno</span>"}</div>`);
+ $("#eqGo").onclick=()=>{
+  const inc=$("#eqAp").checked,t=mine.filter(([a,b])=>inc||sameNm(a.nm,b.nm)).map(p=>p[1].id);
+  const s=new Set([...ls.get("malla.apr.2023",[]),...t]);ls.set("malla.apr.2023",[...s]);
+  plan="2023";ls.set("malla.plan",plan);closeP();build();render();dlg.close();toast(`Marcados ${t.length} cursos en el plan 2023`)};
+}
+const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+function encode(){const ids=idsOf(plan),u=new Uint8Array(Math.ceil(ids.length/8));ids.forEach((id,i)=>{if(apr.has(id))u[i>>3]|=1<<(i&7)});return "M"+plan.slice(2)+"-"+b64(u)}
+function decode(code){
+ const m=/^M(18|23)-([A-Za-z0-9_-]+)$/.exec(code.trim());if(!m)return null;
+ const p="20"+m[1],ids=idsOf(p);let u;try{u=unb64(m[2])}catch(e){return null}
+ return {p,ids:ids.filter((id,i)=>(u[i>>3]>>(i&7))&1)};
+}
+function openShare(){
+ const code=encode();
+ openDlg("Compartir avance",`<p>Este código guarda tus <b>${apr.size}</b> cursos aprobados del plan ${plan}. Pégalo en otro celular o computadora, o envíaselo a tu tutor.</p>
+ <div class="code"><input id="shC" readonly value="${esc(code)}" aria-label="Tu código"><button class="go" id="shCp" style="min-height:44px;border:0;border-radius:10px;background:var(--band);color:#fff;font-weight:700;padding:0 18px">Copiar</button></div>
+ <h3 style="margin:20px 0 6px">Cargar un código</h3>
+ <div class="code"><input id="shIn" placeholder="M23-…" aria-label="Código a cargar"><button class="ghost" id="shChk">Revisar</button></div>
+ <div id="shMsg" class="dact"></div>`);
+ $("#shCp").onclick=async()=>{try{await navigator.clipboard.writeText(code);toast("Código copiado")}catch(e){$("#shC").select();toast("Selecciónalo y cópialo")}};
+ $("#shChk").onclick=()=>{const r=decode($("#shIn").value);
+  if(!r){$("#shMsg").textContent="Ese código no es válido.";return}
+  $("#shMsg").innerHTML=`<span>Trae <b>${r.ids.length}</b> cursos aprobados del plan ${r.p}. Reemplazará tu avance de ese plan.</span><button class="go" id="shGo">Cargar</button>`;
+  $("#shGo").onclick=()=>{ls.set("malla.apr."+r.p,r.ids);plan=r.p;ls.set("malla.plan",plan);closeP();build();render();dlg.close();toast("Avance cargado")}};
+}
+
+// ====== eventos ======
+$("#grid").parentElement.addEventListener("click",e=>{
+ const ck=e.target.closest("[data-ck]");if(ck){e.stopPropagation();return toggle(ck.dataset.ck)}
+ const sl=e.target.closest("[data-slot]");if(sl){const g=document.querySelector(`.eg[data-t="${sl.dataset.slot}"]`)||$("#electivos");g.scrollIntoView({behavior:"smooth",block:"start"});return}
+ const cu=e.target.closest(".cur[data-id]");if(cu)return sim?toggleCart(cu.dataset.id):panel(cu.dataset.id);
+ const ch=e.target.closest(".chip");if(ch){areaF=areaF===ch.dataset.a?null:ch.dataset.a;render()}
+});
+$("main").addEventListener("keydown",e=>{const cu=e.target.closest?.(".cur[data-id]");if(cu&&e.target===cu&&(e.key==="Enter"||e.key===" ")){e.preventDefault();sim?toggleCart(cu.dataset.id):panel(cu.dataset.id)}});
+const unhl=()=>{hl.cur&&hl(hl.cur.dataset.id,false);hl.cur=null};
+$("main").addEventListener("mouseover",e=>{const cu=e.target.closest(".cur[data-id]");if(cu===hl.cur)return;unhl();if(cu){hl.cur=cu;hl(cu.dataset.id,true)}});
+$("main").addEventListener("mouseleave",unhl);
+$("#ov").addEventListener("click",closeP);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!dlg.open)closeP()});
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.m;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));refresh()}));
+["2023","2018"].forEach(p=>$("#p"+p).addEventListener("click",()=>{plan=p;ls.set("malla.plan",p);areaF=null;closeP();build();render()}));
+$("#q").addEventListener("input",applyFilter);
+$("#bSim").addEventListener("click",()=>{sim=!sim;closeP();refresh()});
+$("#bCrit").addEventListener("click",()=>{crit=!crit;refresh()});
+$("#bEq").addEventListener("click",openEq);
+$("#bShare").addEventListener("click",openShare);
+$("#simbar").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.uncart)return toggleCart(t.dataset.uncart);
+ if(t.id==="sSug")return suggest();
+ if(t.id==="sClr"){cart=new Set();ls.set("malla.cart."+plan,[]);return refresh()}
+ if(t.id==="sOut"){sim=false;return refresh()}});
+$("#simbar").addEventListener("change",e=>{if(e.target.id==="smax"){const v=Math.max(1,Math.min(40,+e.target.value||22));simMax=v;ls.set("malla.max",v);simbar()}});
+let resetArm=0;$("#reset").addEventListener("click",e=>{
+ if(Date.now()-resetArm>4000){resetArm=Date.now();e.target.textContent="¿Seguro? Toca otra vez";setTimeout(()=>e.target.textContent="Reiniciar avance",4000);return}
+ apr.clear();ls.set("malla.apr."+plan,[]);e.target.textContent="Reiniciar avance";resetArm=0;render();toast("Avance del plan "+plan+" reiniciado")});
+
+// ====== inicio ======
+reviews=ls.get("malla.local",[]);votes=ls.get("malla.votos",[]);reports=ls.get("malla.rep",[]);recs=ls.get("malla.rec",[]);
+tally();build();render();
+(async()=>{
+ try{if(await initSupabase())return}catch(e){console.warn("Supabase",e);toast("No se pudo conectar a Supabase: modo local")}
+ try{await initClaude()}catch(e){console.warn("Claude db",e)}
+})();
+}
+</script>
+</body>
+</html>

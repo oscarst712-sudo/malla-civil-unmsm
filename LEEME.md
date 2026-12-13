@@ -5,7 +5,7 @@ Un solo archivo (`index.html`) con los planes 2018 y 2023. No necesita servidor 
 ## Qué hace
 - Cambia entre el plan 2023 y el 2018.
 - El círculo de cada curso lo marca como aprobado. El avance se guarda en el navegador de cada estudiante.
-- Los cursos cuyos prerrequisitos no has aprobado salen atenuados. Al pasar el cursor por un curso, se resalta lo que pide (borde amarillo) y lo que abre (borde punteado).
+- Los cursos cuyos prerrequisitos no has aprobado salen atenuados. Al pasar el cursor por un curso, se resalta lo que pide (borde amarillo) y lo que abre (borde punteado). No se pueden marcar como aprobados ni agregar a la matrícula hasta aprobar lo que piden; al desmarcar un curso, también se desmarcan los que dependían de él.
 - Al tocar un curso se abre su ficha: horas, créditos, prerrequisitos, qué abre y opiniones.
 - Cada persona deja una opinión por curso (estrellas, dificultad del 1 al 5, semestre y comentario) y puede editarla o borrarla.
 - Las opiniones se comparten entre los dos planes cuando el curso se llama igual en ambos (por ejemplo, Concreto Armado I).

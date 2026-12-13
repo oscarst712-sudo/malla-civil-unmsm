@@ -563,11 +563,27 @@ function hl(id,on){
  c.abre.forEach(p=>document.querySelectorAll(`.cur[data-id="${CSS.escape(p)}"]`).forEach(e=>e.classList.toggle("abre",on)));
 }
 function refresh(){const y=scrollY;render();scrollTo(0,y)}
+// Lo que le falta a un curso para poder marcarse o matricularse
+const faltan=c=>{const cr=credApr();return c.pre.filter(p=>!preOk(p,cr)).map(p=>p.startsWith("cr:")?p.slice(3)+" créditos":preLabel(p))};
+const lista=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" y "+a[a.length-1];
 function toggle(id){
- apr.has(id)?apr.delete(id):apr.add(id);ls.set("malla.apr."+plan,[...apr]);
+ const c=idx[id];if(!c)return;
+ let extra=[];
+ if(apr.has(id)){
+  apr.delete(id);
+  // al desmarcar, también se desmarcan los cursos que dependían de este
+  for(let ch=true;ch;){ch=false;for(const x of apr)if(locked(idx[x])){apr.delete(x);extra.push(idx[x].nm);ch=true}}
+ }else{
+  const f=faltan(c);
+  if(f.length)return toast("Te falta aprobar "+lista(f));
+  apr.add(id);
+ }
+ ls.set("malla.apr."+plan,[...apr]);
  refresh();if(openId===id)panel(id,true);
+ if(extra.length)toast(extra.length===1?"También se desmarcó "+extra[0]+", que lo pedía":"También se desmarcaron "+extra.length+" cursos que dependían de este");
 }
 function toggleCart(id){
+ if(!cart.has(id)){const f=faltan(idx[id]);if(f.length&&!apr.has(id))return toast("Para matricularte te falta aprobar "+lista(f))}
  cart.has(id)?cart.delete(id):cart.add(id);ls.set("malla.cart."+plan,[...cart]);
  refresh();const b=$("#cartB");if(b&&openId===id)b.textContent=cart.has(id)?"Quitar de mi matrícula":"Agregar a mi matrícula";
 }

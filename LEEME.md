@@ -14,6 +14,7 @@ Un solo archivo (`index.html`) con los planes 2018 y 2023. No necesita servidor 
 - **Equivalencias 2018 → 2023:** muestra una tabla referencial (no oficial) y pasa tu avance del 2018 al 2023 con un botón.
 - **Simulador de matrícula:** armas tu matrícula del próximo ciclo. Te avisa si te falta algún requisito o si pasas el máximo de créditos (22 por defecto, editable), y puede sugerirte una.
 - **Compartir avance:** genera un código corto (por ejemplo `M23-…`) que guarda tus cursos aprobados, para llevarlo a otro dispositivo.
+- **Mi avance:** porcentaje de la carrera, créditos y cursos que faltan, "Lo que ya superaste" (los cursos aprobados que otros califican como más difíciles o que pedían la cadena de requisitos más larga) y los cursos aprobados ciclo por ciclo. Se puede guardar como imagen.
 - **Votos de "útil":** las opiniones más votadas salen primero.
 - **Etiquetas rápidas:** "Mucha teoría", "Examen difícil", "Trabajo en grupo" y otras, hasta 4 por opinión.
 - **Banco de recursos:** enlaces https a apuntes, exámenes pasados, videos o libros, por curso.

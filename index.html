@@ -182,6 +182,17 @@ dialog::backdrop{background:#0008}
 .dact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 16px}
 .dact .go{min-height:46px;border:0;border-radius:10px;background:var(--band);color:#fff;font-weight:700;padding:0 18px}
 .code{display:flex;gap:8px;flex-wrap:wrap}.code input{flex:1 1 220px;font-family:ui-monospace,Consolas,monospace;font-size:15px}
+.mv-top{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.ring{--p:0;width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring b{width:114px;height:114px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:34px;font-weight:800}
+.mv-n{flex:1 1 260px}.mv-n p{margin:0 0 4px}.mv-n .big{font-size:20px}
+.won{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px}
+.won li{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:8px 12px;background:var(--bg)}
+.won li b{display:block}.won li span{font-size:14px;color:var(--mut)}
+.cyc{margin:0 0 12px}.cyc h4{display:flex;justify-content:space-between;gap:10px;margin:0 0 4px;font-size:15px}.cyc h4 small{color:var(--mut);font-weight:600}
+.cyc h4 small.full{color:light-dark(#15803d,#6fdc94)}
+.bar2{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:6px}.bar2 i{display:block;height:100%;background:var(--acc)}
+.bar2 i.full{background:light-dark(#15803d,#6fdc94)}
 @media(max-width:700px){.grid{grid-template-columns:repeat(10,minmax(78vw,1fr))}.prog b{font-size:24px}.srow{grid-template-columns:60px minmax(0,1fr)}.srow small{grid-column:1/-1}.eqr{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr)}.eqr .ap{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -216,6 +227,7 @@ dialog::backdrop{background:#0008}
    <button data-m="dif" aria-pressed="false">Dificultad</button>
    <button data-m="val" aria-pressed="false">Valoración</button>
   </div>
+  <button class="ghost" id="bMine" style="border-color:var(--acc)">Mi avance</button>
   <button class="ghost" id="bSim" aria-pressed="false">Simular matrícula</button>
   <button class="ghost" id="bCrit" aria-pressed="false">Ruta crítica</button>
   <button class="ghost" id="bEq">Equivalencias 2018 → 2023</button>
@@ -855,6 +867,73 @@ function openShare(){
   $("#shGo").onclick=()=>{ls.set("malla.apr."+r.p,r.ids);plan=r.p;ls.set("malla.plan",plan);closeP();build();render();dlg.close();toast("Avance cargado")}};
 }
 
+// ====== mi avance ======
+const fmt1=v=>v.toFixed(1).replace(".",",");
+const pl=(n,a,b)=>n+" "+(n===1?a:b);
+function avance(){
+ const P=PLANES[plan],t=P.total,c=credApr(),p=Math.min(100,Math.round(c/t*100));
+ const ob=P.cursos.map(x=>idx[x[0]]),falt=ob.filter(x=>!apr.has(x.id));
+ const ciclos=[];for(let ci=1;ci<=10;ci++){const cs=ob.filter(x=>x.ci===ci);if(cs.length)ciclos.push({ci,cs,ok:cs.filter(x=>apr.has(x.id))})}
+ const ele=[...apr].map(id=>idx[id]).filter(x=>x.tipo==="el");
+ const eFalt=Math.max(0,P.slots.reduce((s,x)=>s+x[2],0)-ele.reduce((s,x)=>s+x.cr,0));
+ const llenos=ciclos.filter(x=>x.ok.length===x.cs.length).length;
+ // cursos que hubo que aprobar antes (toda la cadena de requisitos)
+ const memo={},anc=id=>{if(memo[id])return memo[id];const s=new Set();(idx[id]?.pre||[]).forEach(q=>{if(idx[q]){s.add(q);anc(q).forEach(z=>s.add(z))}});return memo[id]=s};
+ const won=[...apr].map(id=>({x:idx[id],s:stats(idx[id].key),k:anc(id).size}));
+ const rated=won.filter(w=>w.s).sort((a,b)=>b.s.d-a.s.d||b.s.n-a.s.n).slice(0,5);
+ const chain=won.filter(w=>!w.s&&w.k>0).sort((a,b)=>b.k-a.k||b.x.ci-a.x.ci).slice(0,5-rated.length);
+ const top=[...rated.map(w=>({nm:w.x.nm,t:`Otros estudiantes le ponen ${fmt1(w.s.d)}/5 de dificultad (${pl(w.s.n,"opinión","opiniones")})`})),
+  ...chain.map(w=>({nm:w.x.nm,t:`Para llevarlo tuviste que aprobar ${pl(w.k,"curso","cursos")} antes`}))];
+ return {p,c,t,n:apr.size,falt,ciclos,ele,eFalt,llenos,top,N:CR.N};
+}
+function openMine(){
+ const a=avance();
+ if(!a.n)return openDlg("Mi avance",`<p>Todavía no marcaste cursos en el plan ${plan}. Marca con el círculo de cada curso los que ya aprobaste y aquí verás todo lo que llevas.</p>`);
+ const quedan=[a.falt.length?pl(a.falt.length,"curso obligatorio","cursos obligatorios"):"",a.eFalt?a.eFalt+" créditos electivos":""].filter(Boolean).join(" y ");
+ openDlg("Mi avance",`<div class="mv-top"><div class="ring" style="--p:${a.p}" role="img" aria-label="${a.p}% de la carrera"><b>${a.p}%</b></div>
+ <div class="mv-n"><p class="big"><b>${a.c}</b> de ${a.t} créditos aprobados</p>
+ <p><b>${pl(a.n,"curso aprobado","cursos aprobados")}</b>${a.llenos?` · ${pl(a.llenos,"ciclo completo","ciclos completos")}`:""}</p>
+ <p>${quedan?`Te faltan ${a.t-a.c>0?a.t-a.c+" créditos: ":""}${quedan}.`:"¡Aprobaste todo el plan!"}${a.N?` Por la cadena de requisitos, son al menos ${pl(a.N,"ciclo","ciclos")} más.`:""}</p></div></div>
+ <div class="dact"><button class="go" id="mvImg">Guardar como imagen</button></div>
+ <h3 style="margin:6px 0 8px">Lo que ya superaste</h3>
+ ${a.top.length?`<ul class="won">${a.top.map(w=>`<li><b>${esc(w.nm)}</b><span>${esc(w.t)}</span></li>`).join("")}</ul>`:`<p>Cuando apruebes cursos con requisitos, aquí aparecerán los más exigentes que pasaste.</p>`}
+ <h3 style="margin:18px 0 8px">Tus cursos aprobados, ciclo por ciclo</h3>
+ ${a.ciclos.map(x=>{const f=x.ok.length===x.cs.length,w=Math.round(x.ok.length/x.cs.length*100);return `<div class="cyc"><h4><span>Ciclo ${ROM[x.ci]}</span><small class="${f?"full":""}">${f?"✓ completo":x.ok.length+" de "+x.cs.length}</small></h4><div class="bar2"><i class="${f?"full":""}" style="width:${w}%"></i></div><div class="pl">${x.ok.map(c=>`<span>${esc(c.nm)}</span>`).join("")||`<span style="color:var(--mut)">Ninguno todavía</span>`}</div></div>`}).join("")}
+ <div class="cyc"><h4><span>Electivos</span><small class="${a.eFalt?"":"full"}">${a.eFalt?"faltan "+a.eFalt+" cr":"✓ completo"}</small></h4><div class="pl">${a.ele.map(c=>`<span>${esc(c.nm)}</span>`).join("")||`<span style="color:var(--mut)">Ninguno todavía</span>`}</div></div>`);
+ $("#mvImg").onclick=()=>mineImg(a);
+}
+async function mineImg(a){
+ try{await document.fonts?.ready}catch(e){}
+ const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");
+ const F=(w,s)=>`${w} ${s}px Archivo, system-ui, sans-serif`;
+ const fit=(t,max)=>{if(g.measureText(t).width<=max)return t;while(t.length&&g.measureText(t+"…").width>max)t=t.slice(0,-1);return t+"…"};
+ const tx=(t,f,c,x,y,max=W-120)=>{g.font=f;g.fillStyle=c;g.fillText(fit(t,max),x,y)};
+ const INK="#1d1716",MUT="#6b605c",ACC="#f2b705",BAND="#6b1d2a",LINE="#e3dcd7",OK="#15803d";
+ g.fillStyle="#f6f4f1";g.fillRect(0,0,W,H);g.fillStyle=BAND;g.fillRect(0,0,W,200);
+ tx("Mi avance",F(800,64),"#fff",60,105);tx(`Ingeniería Civil · UNMSM · plan ${plan}`,F(500,32),"#f3d9dd",60,155);
+ const cx=220,cy=395,r=135;g.lineWidth=38;g.strokeStyle=LINE;g.beginPath();g.arc(cx,cy,r,0,2*Math.PI);g.stroke();
+ if(a.p>0){g.strokeStyle=ACC;g.lineCap="round";g.beginPath();g.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+2*Math.PI*a.p/100);g.stroke()}
+ g.textAlign="center";tx(a.p+"%",F(800,76),INK,cx,cy+27,260);g.textAlign="left";
+ tx(`${a.c} de ${a.t} créditos`,F(800,46),INK,430,330,590);
+ tx(pl(a.n,"curso aprobado","cursos aprobados"),F(600,32),INK,430,385,590);
+ tx(a.t>a.c?`Faltan ${a.t-a.c} créditos`:"¡Plan completo!",F(500,32),MUT,430,435,590);
+ if(a.N)tx(`Al menos ${pl(a.N,"ciclo","ciclos")} más`,F(500,32),MUT,430,485,590);
+ tx("Lo que ya superaste",F(800,42),INK,60,640);
+ let y=700;
+ if(!a.top.length)tx("Marca tus cursos aprobados en la malla",F(500,28),MUT,60,y);
+ a.top.slice(0,3).forEach(w=>{g.fillStyle=ACC;g.fillRect(60,y-30,8,74);tx(w.nm,F(700,32),INK,86,y,W-146);tx(w.t,F(500,25),MUT,86,y+36,W-146);y+=100});
+ tx("Ciclo por ciclo",F(800,42),INK,60,1010);
+ const n=a.ciclos.length,gap=16,bw=(W-120-gap*(n-1))/n,top=1045,bh=170;
+ a.ciclos.forEach((x,i)=>{const bx=60+i*(bw+gap),f=x.ok.length===x.cs.length,h=bh*x.ok.length/x.cs.length;
+  g.fillStyle=LINE;g.fillRect(bx,top,bw,bh);g.fillStyle=f?OK:ACC;g.fillRect(bx,top+bh-h,bw,h);
+  g.textAlign="center";tx(ROM[x.ci],F(800,28),INK,bx+bw/2,top+bh+38,bw);tx(`${x.ok.length}/${x.cs.length}`,F(500,22),MUT,bx+bw/2,top+bh+66,bw);g.textAlign="left"});
+ g.textAlign="center";tx(location.host+location.pathname.replace(/index\.html$/,""),F(500,22),MUT,W/2,H-24);g.textAlign="left";
+ cv.toBlob(b=>{if(!b)return toast("No se pudo crear la imagen");
+  const name=`mi-avance-civil-${plan}.png`,f=new File([b],name,{type:"image/png"});
+  if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[f]}))return navigator.share({files:[f],title:"Mi avance"}).catch(()=>{});
+  const u=URL.createObjectURL(b),l=document.createElement("a");l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast("Imagen guardada en tus descargas")},"image/png");
+}
+
 // ====== eventos ======
 $("#grid").parentElement.addEventListener("click",e=>{
  const ck=e.target.closest("[data-ck]");if(ck){e.stopPropagation();return toggle(ck.dataset.ck)}
@@ -875,6 +954,7 @@ $("#bSim").addEventListener("click",()=>{sim=!sim;closeP();refresh()});
 $("#bCrit").addEventListener("click",()=>{crit=!crit;refresh()});
 $("#bEq").addEventListener("click",openEq);
 $("#bShare").addEventListener("click",openShare);
+$("#bMine").addEventListener("click",openMine);
 $("#simbar").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
  if(t.dataset.uncart)return toggleCart(t.dataset.uncart);
  if(t.id==="sSug")return suggest();
